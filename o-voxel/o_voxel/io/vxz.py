@@ -9,7 +9,10 @@ import lzma
 import zstandard
 from concurrent.futures import ThreadPoolExecutor
 from ..serialize import encode_seq, decode_seq
-from .. import _C
+try:
+    from .. import _C
+except ImportError:
+    _C = None
 
 
 __all__ = [

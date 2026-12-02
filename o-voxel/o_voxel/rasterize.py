@@ -1,7 +1,10 @@
 import torch
 import torch.nn.functional as F
 from easydict import EasyDict as edict
-from . import _C
+try:
+    from . import _C
+except ImportError:
+    _C = None
 
 
 def intrinsics_to_projection(

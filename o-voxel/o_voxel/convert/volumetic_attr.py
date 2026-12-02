@@ -7,7 +7,10 @@ from tqdm import tqdm
 import trimesh
 import trimesh.visual
 
-from .. import _C
+try:
+    from .. import _C
+except ImportError:
+    _C = None
 
 __all__ = [
     "textured_mesh_to_volumetric_attr",

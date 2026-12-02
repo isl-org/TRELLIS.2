@@ -1,7 +1,10 @@
 from typing import *
 import numpy as np
 import torch
-from .. import _C
+try:
+    from .. import _C
+except ImportError:
+    _C = None
 
 __all__ = [
     "mesh_to_flexible_dual_grid",
@@ -113,7 +116,7 @@ def mesh_to_flexible_dual_grid(
             min_xyz -= padding * 0.5
             max_xyz += padding * 0.5
 
-        aabb = torch.stack([min_xyz, max_xyz], dim=0).float().cuda()
+        aabb = torch.stack([min_xyz, max_xyz], dim=0).float().to(vertices.device)
 
     # Fill voxel size or grid size
     if voxel_size is None:
@@ -168,19 +171,22 @@ def flexible_dual_grid_to_mesh(
         vertices (torch.Tensor): The vertices of the mesh.
         faces (torch.Tensor): The faces of the mesh.
     """
-    # Static variables
-    if not hasattr(flexible_dual_grid_to_mesh, "edge_neighbor_voxel_offset"):
-        flexible_dual_grid_to_mesh.edge_neighbor_voxel_offset = torch.tensor([
-            [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]],     # x-axis
-            [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],     # y-axis
-            [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]],     # z-axis
-        ], dtype=torch.int, device=coords.device).unsqueeze(0)
-    if not hasattr(flexible_dual_grid_to_mesh, "quad_split_1"):
-        flexible_dual_grid_to_mesh.quad_split_1 = torch.tensor([0, 1, 2, 0, 2, 3], dtype=torch.long, device=coords.device, requires_grad=False)
-    if not hasattr(flexible_dual_grid_to_mesh, "quad_split_2"):
-        flexible_dual_grid_to_mesh.quad_split_2 = torch.tensor([0, 1, 3, 3, 1, 2], dtype=torch.long, device=coords.device, requires_grad=False)
-    if not hasattr(flexible_dual_grid_to_mesh, "quad_split_train"):
-        flexible_dual_grid_to_mesh.quad_split_train = torch.tensor([0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4], dtype=torch.long, device=coords.device, requires_grad=False)
+    # Static variables (cached per device)
+    dev = coords.device
+    cache = getattr(flexible_dual_grid_to_mesh, "_device_cache", {})
+    if dev not in cache:
+        cache[dev] = (
+            torch.tensor([
+                [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]],     # x-axis
+                [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],     # y-axis
+                [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]],     # z-axis
+            ], dtype=torch.int, device=dev).unsqueeze(0),
+            torch.tensor([0, 1, 2, 0, 2, 3], dtype=torch.long, device=dev, requires_grad=False),
+            torch.tensor([0, 1, 3, 3, 1, 2], dtype=torch.long, device=dev, requires_grad=False),
+            torch.tensor([0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4], dtype=torch.long, device=dev, requires_grad=False),
+        )
+        flexible_dual_grid_to_mesh._device_cache = cache
+    edge_neighbor_voxel_offset, quad_split_1, quad_split_2, quad_split_train = cache[dev]
 
     # AABB
     if isinstance(aabb, (list, tuple)):
@@ -221,21 +227,34 @@ def flexible_dual_grid_to_mesh(
     N = dual_vertices.shape[0]
     mesh_vertices = (coords.float() + dual_vertices) / (2 * N) - 0.5
 
-    # Store active voxels into hashmap
-    hashmap = _init_hashmap(grid_size, 2 * N, device=coords.device)
-    _C.hashmap_insert_3d_idx_as_val_cuda(*hashmap, torch.cat([torch.zeros_like(coords[:, :1]), coords], dim=-1), *grid_size.tolist())
-
-    # Find connected voxels
-    edge_neighbor_voxel = coords.reshape(N, 1, 1, 3) + flexible_dual_grid_to_mesh.edge_neighbor_voxel_offset      # (N, 3, 4, 3)
-    connected_voxel = edge_neighbor_voxel[intersected_flag]                           # (M, 4, 3)
+    # Store active voxels into hashmap and find connected voxels
+    edge_neighbor_voxel = coords.reshape(N, 1, 1, 3) + edge_neighbor_voxel_offset      # (N, 3, 4, 3)
+    if coords.device.type == 'xpu':
+        from trellis2.utils.device_utils import safe_boolean_index
+        connected_voxel = safe_boolean_index(edge_neighbor_voxel, intersected_flag)    # (M, 4, 3)
+    else:
+        connected_voxel = edge_neighbor_voxel[intersected_flag]                        # (M, 4, 3)
     M = connected_voxel.shape[0]
     connected_voxel_hash_key = torch.cat([
         torch.zeros((M * 4, 1), dtype=torch.int, device=coords.device),
         connected_voxel.reshape(-1, 3)
     ], dim=1)
-    connected_voxel_indices = _C.hashmap_lookup_3d_cuda(*hashmap, connected_voxel_hash_key, *grid_size.tolist()).reshape(M, 4).int()
-    connected_voxel_valid = (connected_voxel_indices != 0xffffffff).all(dim=1)
-    quad_indices = connected_voxel_indices[connected_voxel_valid].int()                             # (L, 4)
+    if coords.device.type == 'cuda' and hasattr(_C, 'hashmap_insert_3d_idx_as_val_cuda'):
+        hashmap = _init_hashmap(grid_size, 2 * N, device=coords.device)
+        _C.hashmap_insert_3d_idx_as_val_cuda(*hashmap, torch.cat([torch.zeros_like(coords[:, :1]), coords], dim=-1), *grid_size.tolist())
+        connected_voxel_indices = _C.hashmap_lookup_3d_cuda(*hashmap, connected_voxel_hash_key, *grid_size.tolist()).reshape(M, 4).int()
+        connected_voxel_valid = (connected_voxel_indices != 0xffffffff).all(dim=1)
+    else:
+        from trellis2.utils.open3d_utils import Open3DSparseHashMap
+        hmap = Open3DSparseHashMap(torch.cat([torch.zeros_like(coords[:, :1]), coords], dim=-1))
+        idx, found = hmap.lookup(connected_voxel_hash_key)
+        connected_voxel_indices = idx.reshape(M, 4).int()
+        connected_voxel_valid = found.reshape(M, 4).all(dim=1)
+    if coords.device.type == 'xpu':
+        from trellis2.utils.device_utils import safe_boolean_index
+        quad_indices = safe_boolean_index(connected_voxel_indices, connected_voxel_valid).int()  # (L, 4)
+    else:
+        quad_indices = connected_voxel_indices[connected_voxel_valid].int()                      # (L, 4)
     L = quad_indices.shape[0]
 
     # Construct triangles
@@ -243,12 +262,12 @@ def flexible_dual_grid_to_mesh(
         mesh_vertices = (coords.float() + dual_vertices) * voxel_size + aabb[0].reshape(1, 3)
         if split_weight is None:
             # if split 1
-            atempt_triangles_0 = quad_indices[:, flexible_dual_grid_to_mesh.quad_split_1]
+            atempt_triangles_0 = quad_indices[:, quad_split_1]
             normals0 = torch.cross(mesh_vertices[atempt_triangles_0[:, 1]] - mesh_vertices[atempt_triangles_0[:, 0]], mesh_vertices[atempt_triangles_0[:, 2]] - mesh_vertices[atempt_triangles_0[:, 0]])
             normals1 = torch.cross(mesh_vertices[atempt_triangles_0[:, 2]] - mesh_vertices[atempt_triangles_0[:, 1]], mesh_vertices[atempt_triangles_0[:, 3]] - mesh_vertices[atempt_triangles_0[:, 1]])
             align0 = (normals0 * normals1).sum(dim=1, keepdim=True).abs()
             # if split 2
-            atempt_triangles_1 = quad_indices[:, flexible_dual_grid_to_mesh.quad_split_2]
+            atempt_triangles_1 = quad_indices[:, quad_split_2]
             normals0 = torch.cross(mesh_vertices[atempt_triangles_1[:, 1]] - mesh_vertices[atempt_triangles_1[:, 0]], mesh_vertices[atempt_triangles_1[:, 2]] - mesh_vertices[atempt_triangles_1[:, 0]])
             normals1 = torch.cross(mesh_vertices[atempt_triangles_1[:, 2]] - mesh_vertices[atempt_triangles_1[:, 1]], mesh_vertices[atempt_triangles_1[:, 3]] - mesh_vertices[atempt_triangles_1[:, 1]])
             align1 = (normals0 * normals1).sum(dim=1, keepdim=True).abs()
@@ -260,8 +279,8 @@ def flexible_dual_grid_to_mesh(
             split_weight_ws_13 = split_weight_ws[:, 1] * split_weight_ws[:, 3]
             mesh_triangles = torch.where(
                 split_weight_ws_02 > split_weight_ws_13,
-                quad_indices[:, flexible_dual_grid_to_mesh.quad_split_1],
-                quad_indices[:, flexible_dual_grid_to_mesh.quad_split_2]
+                quad_indices[:, quad_split_1],
+                quad_indices[:, quad_split_2]
             ).reshape(-1, 3)
     else:
         assert split_weight is not None, "split_weight must be provided in training mode"
@@ -277,7 +296,7 @@ def flexible_dual_grid_to_mesh(
             split_weight_ws_13 * mean_v13
         ) / (split_weight_ws_02 + split_weight_ws_13)
         mesh_vertices = torch.cat([mesh_vertices, mid_vertices], dim=0)
-        quad_indices = torch.cat([quad_indices, torch.arange(N, N + L, device='cuda').unsqueeze(1)], dim=1)
-        mesh_triangles = quad_indices[:, flexible_dual_grid_to_mesh.quad_split_train].reshape(-1, 3)
+        quad_indices = torch.cat([quad_indices, torch.arange(N, N + L, device=coords.device).unsqueeze(1)], dim=1)
+        mesh_triangles = quad_indices[:, quad_split_train].reshape(-1, 3)
     
     return mesh_vertices, mesh_triangles

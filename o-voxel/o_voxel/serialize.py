@@ -1,6 +1,9 @@
 from typing import *
 import torch
-from . import _C
+try:
+    from . import _C
+except ImportError:
+    _C = None
 
 
 @torch.no_grad()
