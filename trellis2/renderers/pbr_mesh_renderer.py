@@ -194,10 +194,9 @@ class PbrMeshRenderer:
     Args:
         rendering_options (dict): Rendering options.
         """
-    def __init__(self, rendering_options={}, device='cuda'):
-        if 'dr' not in globals():
-            import nvdiffrast.torch as dr
-        
+    def __init__(self, rendering_options={}, device=None):
+        from ..utils.device_utils import resolve_device
+        self.device = resolve_device(device)
         self.rendering_options = edict({
             "resolution": None,
             "near": None,
@@ -206,8 +205,155 @@ class PbrMeshRenderer:
             "peel_layers": 8,
         })
         self.rendering_options.update(rendering_options)
-        self.glctx = dr.RasterizeCudaContext(device=device)
-        self.device=device
+        self._use_open3d = False
+        if self.device.type == 'cuda':
+            try:
+                import nvdiffrast.torch as dr
+                self.glctx = dr.RasterizeCudaContext(device=self.device)
+            except ImportError:
+                self._use_open3d = True
+                self.glctx = None
+        else:
+            self._use_open3d = True
+            self.glctx = None
+
+    def _sample_latlong(self, latlong_map: torch.Tensor, dirs: torch.Tensor) -> torch.Tensor:
+        """Sample [H_env, W_env, 3] latlong HDRI map at unit directions [N, 3] via PyTorch grid_sample."""
+        v = F.normalize(dirs, dim=-1)
+        tu = torch.atan2(v[..., 0], -v[..., 2]) / (2 * np.pi) + 0.5
+        tv = torch.acos(torch.clamp(v[..., 1], -1.0, 1.0)) / np.pi
+        grid = torch.stack([tu * 2.0 - 1.0, tv * 2.0 - 1.0], dim=-1).view(1, 1, -1, 2)
+        env = latlong_map.to(device=dirs.device, dtype=torch.float32).permute(2, 0, 1).unsqueeze(0)
+        sampled = F.grid_sample(env, grid, mode="bilinear", padding_mode="border", align_corners=False)
+        return sampled[0, :, 0, :].transpose(0, 1)  # [N, 3]
+
+    def _render_open3d(
+        self,
+        mesh: Mesh,
+        extrinsics: torch.Tensor,
+        intrinsics: torch.Tensor,
+        envmap: Union[EnvMap, Dict[str, EnvMap]],
+        use_envmap_bg: bool = False,
+        transformation: Optional[torch.Tensor] = None,
+    ) -> edict:
+        import open3d as o3d
+        from ..utils.open3d_utils import open3d_grid_sample_3d
+
+        if not isinstance(envmap, dict):
+            envmap = {'': envmap}
+        resolution = self.rendering_options["resolution"]
+        dev = self.device
+
+        if mesh.vertices.shape[0] == 0 or mesh.faces.shape[0] == 0:
+            out_dict = edict(
+                normal=torch.zeros((3, resolution, resolution), dtype=torch.float32, device=dev),
+                mask=torch.zeros((resolution, resolution), dtype=torch.float32, device=dev),
+                base_color=torch.zeros((3, resolution, resolution), dtype=torch.float32, device=dev),
+                metallic=torch.zeros((resolution, resolution), dtype=torch.float32, device=dev),
+                roughness=torch.zeros((resolution, resolution), dtype=torch.float32, device=dev),
+                alpha=torch.zeros((resolution, resolution), dtype=torch.float32, device=dev),
+                clay=torch.zeros((resolution, resolution), dtype=torch.float32, device=dev),
+            )
+            for k in envmap.keys():
+                out_dict[f"shaded_{k}" if k != '' else "shaded"] = torch.zeros((3, resolution, resolution), dtype=torch.float32, device=dev)
+            return out_dict
+
+        # Cache Open3D RaycastingScene per mesh + transformation
+        cache_key = (id(mesh), transformation is not None)
+        o3d_dev = (
+            o3d.core.Device("SYCL:0")
+            if (dev.type == "xpu" and o3d.core.sycl.is_available())
+            else o3d.core.Device("CPU:0")
+        )
+        if getattr(self, "_o3d_scene_key", None) != cache_key:
+            verts = mesh.vertices.float()
+            if transformation is not None:
+                vh = torch.cat([verts, torch.ones_like(verts[:, :1])], dim=-1)
+                verts = (vh @ transformation.to(verts.device).T)[:, :3]
+            scene = o3d.t.geometry.RaycastingScene(device=o3d_dev)
+            verts_cpu = verts.detach().cpu()
+            faces_cpu = mesh.faces.detach().cpu()
+            scene.add_triangles(
+                o3d.core.Tensor(np.ascontiguousarray(verts_cpu.numpy(), dtype=np.float32), device=o3d_dev),
+                o3d.core.Tensor(np.ascontiguousarray(faces_cpu.numpy(), dtype=np.uint32), device=o3d_dev),
+            )
+            self._o3d_scene = scene
+            self._o3d_scene_dev = o3d_dev
+            self._o3d_scene_key = cache_key
+
+        rays_o, rays_d = utils3d.torch.get_image_rays(
+            extrinsics.to(dev), intrinsics.to(dev), resolution, resolution
+        )
+        rays_d = F.normalize(rays_d, dim=-1)
+        rays_o = rays_o.expand_as(rays_d)
+        rays_cpu = torch.cat([rays_o, rays_d], dim=-1).detach().cpu()
+        rays_np = np.ascontiguousarray(rays_cpu.numpy(), dtype=np.float32)
+        ans = self._o3d_scene.cast_rays(o3d.core.Tensor(rays_np, device=self._o3d_scene_dev))
+        t_hit = torch.from_numpy(ans["t_hit"].cpu().numpy()).to(dev)
+        hit_n = torch.from_numpy(ans["primitive_normals"].cpu().numpy()).to(dev)
+        mask = torch.isfinite(t_hit)  # [H, W]
+
+        pos = rays_o + torch.where(mask, t_hit, torch.zeros_like(t_hit)).unsqueeze(-1) * rays_d
+        # Orient normals toward camera
+        hit_n = F.normalize(hit_n, dim=-1)
+        hit_n = torch.where((hit_n * rays_d).sum(dim=-1, keepdim=True) > 0, -hit_n, hit_n)
+        cam_n = (extrinsics[:3, :3].to(dev).view(1, 1, 3, 3) @ hit_n.unsqueeze(-1)).squeeze(-1)
+        normal_vis = torch.where(mask.unsqueeze(-1), -cam_n * 0.5 + 0.5, torch.zeros_like(cam_n))
+
+        gb_basecolor = torch.zeros((resolution, resolution, 3), dtype=torch.float32, device=dev)
+        gb_metallic = torch.zeros((resolution, resolution, 1), dtype=torch.float32, device=dev)
+        gb_roughness = torch.full((resolution, resolution, 1), 0.5, dtype=torch.float32, device=dev)
+        gb_alpha = mask.float().unsqueeze(-1)
+
+        from ..utils.device_utils import safe_nonzero
+        mask_flat = mask.reshape(-1)
+        hit_idx = safe_nonzero(mask_flat, as_tuple=False).reshape(-1)
+
+        if isinstance(mesh, MeshWithVoxel) and hit_idx.numel() > 0:
+            valid_xyz = pos.reshape(-1, 3)[hit_idx]
+            grid = ((valid_xyz - mesh.origin.to(dev)) / mesh.voxel_size).reshape(1, -1, 3)
+            coords_4d = torch.cat([torch.zeros_like(mesh.coords[..., :1]), mesh.coords], dim=-1).to(dev)
+            sampled = open3d_grid_sample_3d(
+                mesh.attrs.to(dev), coords_4d, mesh.voxel_shape, grid, mode="trilinear"
+            )[0].float()
+            gb_basecolor.reshape(-1, 3)[hit_idx] = sampled[..., mesh.layout["base_color"]].clamp(0, 1)
+            gb_metallic.reshape(-1, 1)[hit_idx] = sampled[..., mesh.layout["metallic"]].clamp(0, 1)
+            gb_roughness.reshape(-1, 1)[hit_idx] = sampled[..., mesh.layout["roughness"]].clamp(0, 1)
+            gb_alpha.reshape(-1, 1)[hit_idx] = sampled[..., mesh.layout["alpha"]].clamp(0, 1)
+
+        out_dict = edict(
+            normal=normal_vis.permute(2, 0, 1),
+            mask=mask.float(),
+            base_color=gb_basecolor.permute(2, 0, 1),
+            metallic=gb_metallic[..., 0],
+            roughness=gb_roughness[..., 0],
+            alpha=gb_alpha[..., 0],
+        )
+
+        # Simple IBL + directional PBR shading on XPU
+        view_dir = -rays_d
+        refl_dir = F.normalize(2.0 * (hit_n * view_dir).sum(dim=-1, keepdim=True) * hit_n - view_dir, dim=-1)
+        ndotv = (hit_n * view_dir).sum(dim=-1, keepdim=True).clamp(0.0, 1.0)
+        f0 = 0.04 * (1.0 - gb_metallic) + gb_basecolor * gb_metallic
+        fresnel = f0 + (1.0 - f0) * torch.pow(1.0 - ndotv, 5.0)
+        for k, em in envmap.items():
+            shaded_key = f"shaded_{k}" if k != '' else "shaded"
+            img_out = torch.zeros((resolution, resolution, 3), dtype=torch.float32, device=dev)
+            if hit_idx.numel() > 0:
+                diff_env = self._sample_latlong(em.image, hit_n.reshape(-1, 3)[hit_idx])
+                spec_env = self._sample_latlong(em.image, refl_dir.reshape(-1, 3)[hit_idx])
+                bc = gb_basecolor.reshape(-1, 3)[hit_idx]
+                met = gb_metallic.reshape(-1, 1)[hit_idx]
+                rgh = gb_roughness.reshape(-1, 1)[hit_idx]
+                fr = fresnel.reshape(-1, 3)[hit_idx]
+                col = bc * (1.0 - met) * diff_env * 0.7 + fr * spec_env * (1.0 - 0.5 * rgh)
+                # Tone map (Reinhard) + sRGB gamma
+                col = col / (1.0 + col)
+                col = torch.clamp(col, 0.0, 1.0).pow(1.0 / 2.2)
+                img_out.reshape(-1, 3)[hit_idx] = col
+            out_dict[shaded_key] = img_out.permute(2, 0, 1)
+
+        return out_dict
         
     def render(
             self,
@@ -237,6 +383,10 @@ class PbrMeshRenderer:
                 metallic (torch.Tensor): [H, W] metallic image
                 roughness (torch.Tensor): [H, W] roughness image
         """
+        if self._use_open3d:
+            return self._render_open3d(
+                mesh, extrinsics, intrinsics, envmap, use_envmap_bg=use_envmap_bg, transformation=transformation
+            )
         if 'dr' not in globals():
             import nvdiffrast.torch as dr
             

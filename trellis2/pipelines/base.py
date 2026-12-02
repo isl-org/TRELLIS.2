@@ -68,5 +68,8 @@ class Pipeline:
     def cuda(self) -> None:
         self.to(torch.device("cuda"))
 
+    def xpu(self) -> None:
+        self.to(torch.device("xpu"))
+
     def cpu(self) -> None:
         self.to(torch.device("cpu"))

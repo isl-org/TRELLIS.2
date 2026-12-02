@@ -8,6 +8,7 @@ from . import samplers, rembg
 from ..modules.sparse import SparseTensor
 from ..modules import image_feature_extractor
 from ..representations import Mesh, MeshWithVoxel
+from ..utils.device_utils import empty_accelerator_cache, manual_seed_all, safe_argwhere, safe_unique
 
 
 class Trellis2ImageTo3DPipeline(Pipeline):
@@ -79,7 +80,13 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         self._device = 'cpu'
 
     @classmethod
-    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "Trellis2ImageTo3DPipeline":
+    def from_pretrained(
+        cls,
+        path: str,
+        config_file: str = "pipeline.json",
+        load_image_cond_model: bool = True,
+        load_rembg_model: bool = True,
+    ) -> "Trellis2ImageTo3DPipeline":
         """
         Load a pretrained model.
 
@@ -101,8 +108,18 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         pipeline.shape_slat_normalization = args['shape_slat_normalization']
         pipeline.tex_slat_normalization = args['tex_slat_normalization']
 
-        pipeline.image_cond_model = getattr(image_feature_extractor, args['image_cond_model']['name'])(**args['image_cond_model']['args'])
-        pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+        pipeline.image_cond_model = (
+            getattr(image_feature_extractor, args['image_cond_model']['name'])(**args['image_cond_model']['args'])
+            if load_image_cond_model else None
+        )
+        if load_rembg_model:
+            try:
+                pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+            except Exception as e:
+                print(f"[WARNING] Could not load rembg_model ({e}); pre-segmented RGBA images are still supported.")
+                pipeline.rembg_model = None
+        else:
+            pipeline.rembg_model = None
         
         pipeline.low_vram = args.get('low_vram', True)
         pipeline.default_pipeline_type = args.get('default_pipeline_type', '1024_cascade')
@@ -120,7 +137,8 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         self._device = device
         if not self.low_vram:
             super().to(device)
-            self.image_cond_model.to(device)
+            if self.image_cond_model is not None:
+                self.image_cond_model.to(device)
             if self.rembg_model is not None:
                 self.rembg_model.to(device)
 
@@ -230,7 +248,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         if resolution != decoded.shape[2]:
             ratio = decoded.shape[2] // resolution
             decoded = torch.nn.functional.max_pool3d(decoded.float(), ratio, ratio, 0) > 0.5
-        coords = torch.argwhere(decoded)[:, [0, 2, 3, 4]].int()
+        coords = safe_argwhere(decoded)[:, [0, 2, 3, 4]].int()
 
         return coords
 
@@ -330,7 +348,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
                 hr_coords[:, :1],
                 ((hr_coords[:, 1:] + 0.5) / lr_resolution * (hr_resolution // 16)).int(),
             ], dim=1)
-            coords = quant_coords.unique(dim=0)
+            coords = safe_unique(quant_coords, dim=0)
             num_tokens = coords.shape[0]
             if num_tokens < max_num_tokens or hr_resolution == 1024:
                 if hr_resolution != resolution:
@@ -535,7 +553,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         
         if preprocess_image:
             image = self.preprocess_image(image)
-        torch.manual_seed(seed)
+        manual_seed_all(seed)
         cond_512 = self.get_cond([image], 512)
         cond_1024 = self.get_cond([image], 1024) if pipeline_type != '512' else None
         ss_res = {'512': 32, '1024': 64, '1024_cascade': 32, '1536_cascade': 32}[pipeline_type]
@@ -587,7 +605,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
                 cond_1024, self.models['tex_slat_flow_model_1024'],
                 shape_slat, tex_slat_sampler_params
             )
-        torch.cuda.empty_cache()
+        empty_accelerator_cache(self.device)
         out_mesh = self.decode_latent(shape_slat, tex_slat, res)
         if return_latent:
             return out_mesh, (shape_slat, tex_slat, res)

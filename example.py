@@ -1,24 +1,29 @@
 import os
 os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
-os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"  # Can save GPU memory
+os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")  # Can save GPU memory
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import cv2
 import imageio
 from PIL import Image
 import torch
 from trellis2.pipelines import Trellis2ImageTo3DPipeline
 from trellis2.utils import render_utils
+from trellis2.utils.device_utils import resolve_device
 from trellis2.renderers import EnvMap
 import o_voxel
+
+device = resolve_device()
 
 # 1. Setup Environment Map
 envmap = EnvMap(torch.tensor(
     cv2.cvtColor(cv2.imread('assets/hdri/forest.exr', cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB),
-    dtype=torch.float32, device='cuda'
+    dtype=torch.float32, device=device
 ))
 
 # 2. Load Pipeline
 pipeline = Trellis2ImageTo3DPipeline.from_pretrained("microsoft/TRELLIS.2-4B")
-pipeline.cuda()
+pipeline.low_vram = False
+pipeline.to(device)
 
 # 3. Load Image & Run
 image = Image.open("assets/example_image/T.png")
