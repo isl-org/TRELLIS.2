@@ -211,6 +211,30 @@ def sparse_scaled_dot_product_attention(*args, **kwargs):
             max_q_seqlen = max(q_seqlen)
             max_kv_seqlen = max(kv_seqlen)
         out = flash_attn_3.flash_attn_varlen_func(q, k, v, cu_seqlens_q, cu_seqlens_kv, max_q_seqlen, max_kv_seqlen)
+    elif config.ATTN == 'sdpa':
+        from torch.nn.functional import scaled_dot_product_attention as sdpa
+        if num_all_args == 1:
+            q, k, v = qkv.unbind(dim=1)
+        elif num_all_args == 2:
+            k, v = kv.unbind(dim=1)
+        if len(q_seqlen) == 1:
+            q_ = q.unsqueeze(0).permute(0, 2, 1, 3)   # [1, H, T_Q, Ci]
+            k_ = k.unsqueeze(0).permute(0, 2, 1, 3)   # [1, H, T_KV, Ci]
+            v_ = v.unsqueeze(0).permute(0, 2, 1, 3)   # [1, H, T_KV, Co]
+            out = sdpa(q_, k_, v_).permute(0, 2, 1, 3).squeeze(0)
+        else:
+            q_splits = torch.split(q, q_seqlen, dim=0)
+            k_splits = torch.split(k, kv_seqlen, dim=0)
+            v_splits = torch.split(v, kv_seqlen, dim=0)
+            out_splits = [
+                sdpa(
+                    qi.unsqueeze(0).permute(0, 2, 1, 3),
+                    ki.unsqueeze(0).permute(0, 2, 1, 3),
+                    vi.unsqueeze(0).permute(0, 2, 1, 3),
+                ).permute(0, 2, 1, 3).squeeze(0)
+                for qi, ki, vi in zip(q_splits, k_splits, v_splits)
+            ]
+            out = torch.cat(out_splits, dim=0)
     else:
         raise ValueError(f"Unknown attention module: {config.ATTN}")
     

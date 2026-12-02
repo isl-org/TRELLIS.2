@@ -2,6 +2,7 @@ from typing import *
 import torch
 import torch.nn as nn
 from .. import SparseTensor
+from ....utils.device_utils import safe_nonzero, safe_unique
 
 
 class SparseSpatial2Channel(nn.Module):
@@ -26,7 +27,7 @@ class SparseSpatial2Channel(nn.Module):
             MAX = [(s + self.factor - 1) // self.factor for s in x.spatial_shape]
             OFFSET = torch.cumprod(torch.tensor(MAX[::-1]), 0).tolist()[::-1] + [1]
             code = sum([c * o for c, o in zip(coord, OFFSET)])
-            code, idx = code.unique(return_inverse=True)
+            code, idx = safe_unique(code, return_inverse=True)
 
             new_coords = torch.stack(
                 [code // OFFSET[0]] +
@@ -73,14 +74,13 @@ class SparseChannel2Spatial(nn.Module):
                 raise ValueError('Cache not found. Provide subdivision tensor or pair SparseChannel2Spatial with SparseSpatial2Channel.')
             else:
                 sub = subdivision.feats         # [N, self.factor ** DIM]
-                N_leaf = sub.sum(dim=-1)        # [N]
-                subidx = sub.nonzero()[:, -1]
-                new_coords = x.coords.clone().detach()
+                nz = safe_nonzero(sub)
+                idx = nz[:, 0]
+                subidx = nz[:, -1]
+                new_coords = x.coords[idx].clone().detach()
                 new_coords[:, 1:] *= self.factor
-                new_coords = torch.repeat_interleave(new_coords, N_leaf, dim=0, output_size=subidx.shape[0])
                 for i in range(DIM):
                     new_coords[:, i+1] += subidx // self.factor ** i % self.factor
-                idx = torch.repeat_interleave(torch.arange(x.coords.shape[0], device=x.device), N_leaf, dim=0, output_size=subidx.shape[0])
         else:
             new_coords, idx, subidx = cache
 

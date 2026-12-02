@@ -2,6 +2,7 @@ from typing import *
 from fractions import Fraction
 import torch
 from . import config
+from ...utils.device_utils import safe_bincount, safe_nonzero
 
 
 __all__ = [
@@ -150,6 +151,10 @@ class VarLenTensor:
         new_feats = self.feats.cuda()
         return self.replace(new_feats)
 
+    def xpu(self) -> 'VarLenTensor':
+        new_feats = self.feats.xpu()
+        return self.replace(new_feats)
+
     def half(self) -> 'VarLenTensor':
         new_feats = self.feats.half()
         return self.replace(new_feats)
@@ -245,7 +250,7 @@ class VarLenTensor:
         elif isinstance(idx, torch.Tensor):
             if idx.dtype == torch.bool:
                 assert idx.shape == (self.shape[0],), f"Invalid index shape: {idx.shape}"
-                idx = idx.nonzero().squeeze(1)
+                idx = safe_nonzero(idx).squeeze(1)
             elif idx.dtype in [torch.int32, torch.int64]:
                 assert len(idx.shape) == 1, f"Invalid index shape: {idx.shape}"
             else:
@@ -465,7 +470,7 @@ class SparseTensor(VarLenTensor):
         return torch.Size(shape)
     
     def __cal_layout(self, coords, batch_size):
-        seq_len = torch.bincount(coords[:, 0], minlength=batch_size)
+        seq_len = safe_bincount(coords[:, 0], minlength=batch_size)
         offset = torch.cumsum(seq_len, dim=0) 
         layout = [slice((offset[i] - seq_len[i]).item(), offset[i].item()) for i in range(batch_size)]
         return layout
@@ -739,7 +744,7 @@ class SparseTensor(VarLenTensor):
         elif isinstance(idx, torch.Tensor):
             if idx.dtype == torch.bool:
                 assert idx.shape == (self.shape[0],), f"Invalid index shape: {idx.shape}"
-                idx = idx.nonzero().squeeze(1)
+                idx = safe_nonzero(idx).squeeze(1)
             elif idx.dtype in [torch.int32, torch.int64]:
                 assert len(idx.shape) == 1, f"Invalid index shape: {idx.shape}"
             else:

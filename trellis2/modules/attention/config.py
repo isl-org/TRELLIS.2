@@ -1,6 +1,7 @@
 from typing import *
+from ...utils.device_utils import default_attn_backend
 
-BACKEND = 'flash_attn' 
+BACKEND = default_attn_backend()
 DEBUG = False
 
 def __from_env():

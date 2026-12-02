@@ -45,9 +45,10 @@ def calc_window_partition(
     fwd_indices = torch.argsort(shifted_indices)
     bwd_indices = torch.empty_like(fwd_indices)
     bwd_indices[fwd_indices] = torch.arange(fwd_indices.shape[0], device=tensor.device)
-    seq_lens = torch.bincount(shifted_indices)
+    from ....utils.device_utils import safe_bincount, safe_boolean_index
+    seq_lens = safe_bincount(shifted_indices)
     mask = seq_lens != 0
-    seq_lens = seq_lens[mask]
+    seq_lens = safe_boolean_index(seq_lens, mask)
     
     if config.ATTN == 'xformers':
         if 'xops' not in globals():
@@ -59,6 +60,21 @@ def calc_window_partition(
         attn_func_args = {
             'cu_seqlens': torch.cat([torch.tensor([0], device=tensor.device), torch.cumsum(seq_lens, dim=0)], dim=0).int(),
             'max_seqlen': torch.max(seq_lens)
+        }
+    elif config.ATTN == 'sdpa':
+        num_windows = seq_lens.shape[0]
+        max_len = int(seq_lens.max().item())
+        cu = torch.cat([torch.zeros(1, device=tensor.device, dtype=torch.long), torch.cumsum(seq_lens, dim=0)])
+        seq_lens_cpu = seq_lens.cpu()
+        win_ids = torch.repeat_interleave(torch.arange(num_windows), seq_lens_cpu).to(tensor.device)
+        pos_in_win = torch.arange(fwd_indices.shape[0], device=tensor.device) - cu[win_ids]
+        flat_pad_idx = win_ids * max_len + pos_in_win
+        valid_mask = torch.arange(max_len, device=tensor.device).unsqueeze(0) < seq_lens.unsqueeze(1)
+        attn_func_args = {
+            'num_windows': num_windows,
+            'max_len': max_len,
+            'flat_pad_idx': flat_pad_idx,
+            'valid_mask': valid_mask,
         }
 
     return fwd_indices, bwd_indices, seq_lens, attn_func_args
@@ -113,6 +129,26 @@ def sparse_windowed_scaled_dot_product_self_attention(
         if 'flash_attn' not in globals():
             import flash_attn
         out = flash_attn.flash_attn_varlen_qkvpacked_func(qkv_feats, **attn_func_args)  # [M, H, C]
+    elif config.ATTN == 'sdpa':
+        from torch.nn.functional import scaled_dot_product_attention as sdpa
+        W = attn_func_args['num_windows']
+        L = attn_func_args['max_len']
+        flat_idx = attn_func_args['flat_pad_idx']
+        valid_mask = attn_func_args['valid_mask']  # [W, L]
+        H, C = qkv_feats.shape[2], qkv_feats.shape[3]
+        q, k, v = qkv_feats.unbind(dim=1)  # [M, H, C]
+        q_pad = q.new_zeros((W * L, H, C))
+        k_pad = k.new_zeros((W * L, H, C))
+        v_pad = v.new_zeros((W * L, H, C))
+        q_pad[flat_idx] = q
+        k_pad[flat_idx] = k
+        v_pad[flat_idx] = v
+        q_pad = q_pad.view(W, L, H, C).permute(0, 2, 1, 3)  # [W, H, L, C]
+        k_pad = k_pad.view(W, L, H, C).permute(0, 2, 1, 3)
+        v_pad = v_pad.view(W, L, H, C).permute(0, 2, 1, 3)
+        attn_mask = valid_mask[:, None, None, :]  # [W, 1, 1, L]
+        out_pad = sdpa(q_pad, k_pad, v_pad, attn_mask=attn_mask)  # [W, H, L, C]
+        out = out_pad.permute(0, 2, 1, 3).reshape(W * L, H, C)[flat_idx]  # [M, H, C]
 
     out = out[bwd_indices]      # [T, H, C]
 
@@ -184,6 +220,28 @@ def sparse_windowed_scaled_dot_product_cross_attention(
             cu_seqlens_q=q_attn_func_args['cu_seqlens'], cu_seqlens_k=kv_attn_func_args['cu_seqlens'],
             max_seqlen_q=q_attn_func_args['max_seqlen'], max_seqlen_k=kv_attn_func_args['max_seqlen'],
         )  # [M, H, C]
+    elif config.ATTN == 'sdpa':
+        from torch.nn.functional import scaled_dot_product_attention as sdpa
+        W = q_attn_func_args['num_windows']
+        Lq = q_attn_func_args['max_len']
+        Lkv = kv_attn_func_args['max_len']
+        q_flat_idx = q_attn_func_args['flat_pad_idx']
+        kv_flat_idx = kv_attn_func_args['flat_pad_idx']
+        kv_valid_mask = kv_attn_func_args['valid_mask']  # [W, Lkv]
+        H, C = q_feats.shape[1], q_feats.shape[2]
+        k, v = kv_feats.unbind(dim=1)  # [M_kv, H, C]
+        q_pad = q_feats.new_zeros((W * Lq, H, C))
+        k_pad = k.new_zeros((W * Lkv, H, C))
+        v_pad = v.new_zeros((W * Lkv, H, C))
+        q_pad[q_flat_idx] = q_feats
+        k_pad[kv_flat_idx] = k
+        v_pad[kv_flat_idx] = v
+        q_pad = q_pad.view(W, Lq, H, C).permute(0, 2, 1, 3)   # [W, H, Lq, C]
+        k_pad = k_pad.view(W, Lkv, H, C).permute(0, 2, 1, 3)  # [W, H, Lkv, C]
+        v_pad = v_pad.view(W, Lkv, H, C).permute(0, 2, 1, 3)
+        attn_mask = kv_valid_mask[:, None, None, :]  # [W, 1, 1, Lkv]
+        out_pad = sdpa(q_pad, k_pad, v_pad, attn_mask=attn_mask)  # [W, H, Lq, C]
+        out = out_pad.permute(0, 2, 1, 3).reshape(W * Lq, H, C)[q_flat_idx]  # [M_q, H, C]
 
     out = out[q_bwd_indices]      # [T, H, C]
 
