@@ -9,10 +9,20 @@ from . import samplers, rembg
 from ..modules.sparse import SparseTensor
 from ..modules import image_feature_extractor
 import o_voxel
-import cumesh
-import nvdiffrast.torch as dr
+try:
+    import cumesh
+except ImportError:
+    cumesh = None
+try:
+    import nvdiffrast.torch as dr
+except ImportError:
+    dr = None
 import cv2
-import flex_gemm
+try:
+    import flex_gemm
+except ImportError:
+    flex_gemm = None
+from ..utils.device_utils import manual_seed_all
 
 
 class Trellis2TexturingPipeline(Pipeline):
@@ -291,48 +301,92 @@ class Trellis2TexturingPipeline(Pipeline):
         resolution: int = 1024,
         texture_size: int = 1024,
     ) -> trimesh.Trimesh:
-        vertices = mesh.vertices
-        faces = mesh.faces
-        normals = mesh.vertex_normals
-        vertices_torch = torch.from_numpy(vertices).float().cuda()
-        faces_torch = torch.from_numpy(faces).int().cuda()
-        if hasattr(mesh, 'visual') and hasattr(mesh.visual, 'uv') and mesh.visual.uv is not None:
-            uvs = mesh.visual.uv.copy()
-            uvs[:, 1] = 1 - uvs[:, 1]
-            uvs_torch = torch.from_numpy(uvs).float().cuda()
+        vertices = np.asarray(mesh.vertices, dtype=np.float32)
+        faces = np.asarray(mesh.faces, dtype=np.int32)
+        normals = np.asarray(mesh.vertex_normals, dtype=np.float32)
+        has_uv = hasattr(mesh, 'visual') and hasattr(mesh.visual, 'uv') and mesh.visual.uv is not None
+
+        if self.device.type == 'cuda' and cumesh is not None and dr is not None and flex_gemm is not None:
+            vertices_torch = torch.from_numpy(vertices).float().to(self.device)
+            faces_torch = torch.from_numpy(faces).int().to(self.device)
+            if has_uv:
+                uvs = mesh.visual.uv.copy()
+                uvs[:, 1] = 1 - uvs[:, 1]
+                uvs_torch = torch.from_numpy(uvs).float().to(self.device)
+            else:
+                _cumesh = cumesh.CuMesh()
+                _cumesh.init(vertices_torch, faces_torch)
+                vertices_torch, faces_torch, uvs_torch, vmap = _cumesh.uv_unwrap(return_vmaps=True)
+                vertices_torch = vertices_torch.to(self.device)
+                faces_torch = faces_torch.to(self.device)
+                uvs_torch = uvs_torch.to(self.device)
+                vertices = vertices_torch.cpu().numpy()
+                faces = faces_torch.cpu().numpy()
+                uvs = uvs_torch.cpu().numpy()
+                normals = normals[vmap.cpu().numpy()]
+
+            # rasterize
+            ctx = dr.RasterizeCudaContext()
+            uvs_torch = torch.cat([uvs_torch * 2 - 1, torch.zeros_like(uvs_torch[:, :1]), torch.ones_like(uvs_torch[:, :1])], dim=-1).unsqueeze(0)
+            rast, _ = dr.rasterize(
+                ctx, uvs_torch, faces_torch,
+                resolution=[texture_size, texture_size],
+            )
+            mask = rast[0, ..., 3] > 0
+            pos = dr.interpolate(vertices_torch.unsqueeze(0), rast, faces_torch)[0][0]
+
+            attrs = torch.zeros(texture_size, texture_size, pbr_voxel.shape[1], device=self.device)
+            attrs[mask] = flex_gemm.ops.grid_sample.grid_sample_3d(
+                pbr_voxel.feats,
+                pbr_voxel.coords,
+                shape=torch.Size([*pbr_voxel.shape, *pbr_voxel.spatial_shape]),
+                grid=((pos[mask] + 0.5) * resolution).reshape(1, -1, 3),
+                mode='trilinear',
+            )
+            mask = mask.cpu().numpy()
+            uvs[:, 1] = 1 - uvs[:, 1]  # Flip UV V-coordinate for GLB
         else:
-            _cumesh = cumesh.CuMesh()
-            _cumesh.init(vertices_torch, faces_torch)
-            vertices_torch, faces_torch, uvs_torch, vmap = _cumesh.uv_unwrap(return_vmaps=True)
-            vertices_torch = vertices_torch.cuda()
-            faces_torch = faces_torch.cuda()
-            uvs_torch = uvs_torch.cuda()
-            vertices = vertices_torch.cpu().numpy()
-            faces = faces_torch.cpu().numpy()
-            uvs = uvs_torch.cpu().numpy()
-            normals = normals[vmap.cpu().numpy()]
-                
-        # rasterize
-        ctx = dr.RasterizeCudaContext()
-        uvs_torch = torch.cat([uvs_torch * 2 - 1, torch.zeros_like(uvs_torch[:, :1]), torch.ones_like(uvs_torch[:, :1])], dim=-1).unsqueeze(0)
-        rast, _ = dr.rasterize(
-            ctx, uvs_torch, faces_torch,
-            resolution=[texture_size, texture_size],
-        )
-        mask = rast[0, ..., 3] > 0
-        pos = dr.interpolate(vertices_torch.unsqueeze(0), rast, faces_torch)[0][0]
-        
-        attrs = torch.zeros(texture_size, texture_size, pbr_voxel.shape[1], device=self.device)
-        attrs[mask] = flex_gemm.ops.grid_sample.grid_sample_3d(
-            pbr_voxel.feats,
-            pbr_voxel.coords,
-            shape=torch.Size([*pbr_voxel.shape, *pbr_voxel.spatial_shape]),
-            grid=((pos[mask] + 0.5) * resolution).reshape(1, -1, 3),
-            mode='trilinear',
-        )
+            import open3d as o3d
+            from ..utils.open3d_utils import open3d_grid_sample_3d
+
+            if has_uv:
+                uvs = np.asarray(mesh.visual.uv, dtype=np.float32).copy()
+            else:
+                import xatlas
+                vmapping, x_faces, x_uvs = xatlas.parametrize(
+                    np.ascontiguousarray(vertices, dtype=np.float32),
+                    np.ascontiguousarray(faces, dtype=np.uint32),
+                )
+                vertices = vertices[vmapping].astype(np.float32)
+                normals = normals[vmapping].astype(np.float32)
+                faces = x_faces.astype(np.int32)
+                uvs = x_uvs.astype(np.float32)
+
+            t_mesh = o3d.t.geometry.TriangleMesh(o3d.core.Device("CPU:0"))
+            t_mesh.vertex.positions = o3d.core.Tensor(np.ascontiguousarray(vertices, dtype=np.float32))
+            t_mesh.triangle.indices = o3d.core.Tensor(np.ascontiguousarray(faces, dtype=np.int64))
+            t_mesh.triangle.texture_uvs = o3d.core.Tensor(np.ascontiguousarray(uvs[faces], dtype=np.float32))
+            baked = t_mesh.bake_vertex_attr_textures(
+                size=texture_size,
+                vertex_attr={"positions"},
+                margin=0.0,
+                fill=float("nan"),
+                update_material=False,
+            )
+            pos_tex = baked["positions"].numpy().copy()
+            mask = ~np.isnan(pos_tex[..., 0])
+            attrs = torch.zeros(texture_size, texture_size, pbr_voxel.shape[1], device=self.device)
+            if np.any(mask):
+                pos_t = torch.from_numpy(np.ascontiguousarray(pos_tex[mask], dtype=np.float32)).to(self.device)
+                attrs[torch.from_numpy(mask).to(self.device)] = open3d_grid_sample_3d(
+                    pbr_voxel.feats,
+                    pbr_voxel.coords,
+                    shape=torch.Size([*pbr_voxel.shape, *pbr_voxel.spatial_shape]),
+                    grid=((pos_t + 0.5) * resolution).reshape(1, -1, 3),
+                    mode='trilinear',
+                )
         
         # construct mesh
-        mask = mask.cpu().numpy()
         base_color = np.clip(attrs[..., self.pbr_attr_layout['base_color']].cpu().numpy() * 255, 0, 255).astype(np.uint8)
         metallic = np.clip(attrs[..., self.pbr_attr_layout['metallic']].cpu().numpy() * 255, 0, 255).astype(np.uint8)
         roughness = np.clip(attrs[..., self.pbr_attr_layout['roughness']].cpu().numpy() * 255, 0, 255).astype(np.uint8)
@@ -358,7 +412,6 @@ class Trellis2TexturingPipeline(Pipeline):
         # Swap Y and Z axes, invert Y (common conversion for GLB compatibility)
         vertices[:, 1], vertices[:, 2] = vertices[:, 2], -vertices[:, 1]
         normals[:, 1], normals[:, 2] = normals[:, 2], -normals[:, 1]
-        uvs[:, 1] = 1 - uvs[:, 1] # Flip UV V-coordinate
         
         textured_mesh = trimesh.Trimesh(
             vertices=vertices,
@@ -395,7 +448,7 @@ class Trellis2TexturingPipeline(Pipeline):
         if preprocess_image:
             image = self.preprocess_image(image)
         mesh = self.preprocess_mesh(mesh)
-        torch.manual_seed(seed)
+        manual_seed_all(seed)
         cond = self.get_cond([image], 512) if resolution == 512 else self.get_cond([image], 1024)
         shape_slat = self.encode_shape_slat(mesh, resolution)
         tex_model = self.models['tex_slat_flow_model_512'] if resolution == 512 else self.models['tex_slat_flow_model_1024']

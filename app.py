@@ -2,7 +2,8 @@ import gradio as gr
 
 import os
 os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
-os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 from datetime import datetime
 import shutil
 import cv2
@@ -16,6 +17,7 @@ from trellis2.modules.sparse import SparseTensor
 from trellis2.pipelines import Trellis2ImageTo3DPipeline
 from trellis2.renderers import EnvMap
 from trellis2.utils import render_utils
+from trellis2.utils.device_utils import empty_accelerator_cache, resolve_device
 import o_voxel
 
 
@@ -333,11 +335,12 @@ def pack_state(latents: Tuple[SparseTensor, SparseTensor, int]) -> dict:
     
     
 def unpack_state(state: dict) -> Tuple[SparseTensor, SparseTensor, int]:
+    dev = pipeline.device
     shape_slat = SparseTensor(
-        feats=torch.from_numpy(state['shape_slat_feats']).cuda(),
-        coords=torch.from_numpy(state['coords']).cuda(),
+        feats=torch.from_numpy(state['shape_slat_feats']).to(dev),
+        coords=torch.from_numpy(state['coords']).to(dev),
     )
-    tex_slat = shape_slat.replace(torch.from_numpy(state['tex_slat_feats']).cuda())
+    tex_slat = shape_slat.replace(torch.from_numpy(state['tex_slat_feats']).to(dev))
     return shape_slat, tex_slat, state['res']
 
 
@@ -401,7 +404,7 @@ def image_to_3d(
     mesh.simplify(16777216) # nvdiffrast limit
     images = render_utils.render_snapshot(mesh, resolution=1024, r=2, fov=36, nviews=STEPS, envmap=envmap)
     state = pack_state(latents)
-    torch.cuda.empty_cache()
+    empty_accelerator_cache()
     
     # --- HTML Construction ---
     # The Stack of 48 Images
@@ -510,7 +513,7 @@ def extract_glb(
     os.makedirs(user_dir, exist_ok=True)
     glb_path = os.path.join(user_dir, f'sample_{timestamp}.glb')
     glb.export(glb_path, extension_webp=True)
-    torch.cuda.empty_cache()
+    empty_accelerator_cache()
     return glb_path, glb_path
 
 
@@ -624,21 +627,22 @@ if __name__ == "__main__":
         icon = Image.open(MODES[i]['icon'])
         MODES[i]['icon_base64'] = image_to_base64(icon)
 
+    device = resolve_device()
     pipeline = Trellis2ImageTo3DPipeline.from_pretrained('microsoft/TRELLIS.2-4B')
-    pipeline.cuda()
+    pipeline.to(device)
     
     envmap = {
         'forest': EnvMap(torch.tensor(
             cv2.cvtColor(cv2.imread('assets/hdri/forest.exr', cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB),
-            dtype=torch.float32, device='cuda'
+            dtype=torch.float32, device=device
         )),
         'sunset': EnvMap(torch.tensor(
             cv2.cvtColor(cv2.imread('assets/hdri/sunset.exr', cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB),
-            dtype=torch.float32, device='cuda'
+            dtype=torch.float32, device=device
         )),
         'courtyard': EnvMap(torch.tensor(
             cv2.cvtColor(cv2.imread('assets/hdri/courtyard.exr', cv2.IMREAD_UNCHANGED), cv2.COLOR_BGR2RGB),
-            dtype=torch.float32, device='cuda'
+            dtype=torch.float32, device=device
         )),
     }
     

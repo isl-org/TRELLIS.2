@@ -1,7 +1,8 @@
 import gradio as gr
 
 import os
-os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 from datetime import datetime
 import shutil
 from typing import *
@@ -10,6 +11,7 @@ import numpy as np
 import trimesh
 from PIL import Image
 from trellis2.pipelines import Trellis2TexturingPipeline
+from trellis2.utils.device_utils import empty_accelerator_cache, resolve_device
 
 
 MAX_SEED = np.iinfo(np.int32).max
@@ -83,7 +85,7 @@ def shapeimage_to_tex(
     os.makedirs(user_dir, exist_ok=True)
     glb_path = os.path.join(user_dir, f'sample_{timestamp}.glb')
     output.export(glb_path, extension_webp=True)
-    torch.cuda.empty_cache()
+    empty_accelerator_cache()
     return glb_path, glb_path
 
 
@@ -146,6 +148,6 @@ if __name__ == "__main__":
     os.makedirs(TMP_DIR, exist_ok=True)
 
     pipeline = Trellis2TexturingPipeline.from_pretrained('microsoft/TRELLIS.2-4B', config_file="texturing_pipeline.json")
-    pipeline.cuda()
+    pipeline.to(resolve_device())
     
     demo.launch()
