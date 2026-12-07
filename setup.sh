@@ -61,27 +61,41 @@ if command -v nvidia-smi > /dev/null; then
     PLATFORM="cuda"
 elif command -v rocminfo > /dev/null; then
     PLATFORM="hip"
+elif command -v xpu-smi > /dev/null || ls /dev/dri/renderD* > /dev/null 2>&1 || [ -e /dev/dxg ]; then
+    PLATFORM="xpu"
 else
     echo "Error: No supported GPU found"
     exit 1
 fi
 
 if [ "$NEW_ENV" = true ] ; then
-    conda create -n trellis2 python=3.10
-    conda activate trellis2
-    if [ "$PLATFORM" = "cuda" ] ; then
-        pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
-    elif [ "$PLATFORM" = "hip" ] ; then
-        pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/rocm6.2.4
+    if [ "$PLATFORM" = "xpu" ] ; then
+        conda create -n trellis2 python=3.12 -y
+        conda activate trellis2
+        pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/xpu
+    else
+        conda create -n trellis2 python=3.10
+        conda activate trellis2
+        if [ "$PLATFORM" = "cuda" ] ; then
+            pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+        elif [ "$PLATFORM" = "hip" ] ; then
+            pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/rocm6.2.4
+        fi
     fi
 fi
 
 if [ "$BASIC" = true ] ; then
-    pip install imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh transformers gradio==6.0.1 tensorboard pandas lpips zstandard
-    pip install git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
-    sudo apt install -y libjpeg-dev
-    pip install pillow-simd
-    pip install kornia timm
+    if [ "$PLATFORM" = "xpu" ] ; then
+        pip install --index-url https://download.pytorch.org/whl/xpu --extra-index-url https://pypi.org/simple \
+            imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh transformers gradio==6.0.1 tensorboard pandas lpips zstandard kornia timm xatlas open3d-xpu==0.20.0
+        pip install --no-deps git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+    else
+        pip install imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh transformers gradio==6.0.1 tensorboard pandas lpips zstandard
+        pip install git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+        sudo apt install -y libjpeg-dev
+        pip install pillow-simd
+        pip install kornia timm
+    fi
 fi
 
 if [ "$FLASHATTN" = true ] ; then
@@ -121,19 +135,33 @@ if [ "$NVDIFFREC" = true ] ; then
 fi
 
 if [ "$CUMESH" = true ] ; then
-    mkdir -p /tmp/extensions
-    git clone https://github.com/JeffreyXiang/CuMesh.git /tmp/extensions/CuMesh --recursive
-    pip install /tmp/extensions/CuMesh --no-build-isolation
+    if [ "$PLATFORM" = "xpu" ] ; then
+        echo "[CUMESH] Not needed on XPU (uses Open3D)"
+    else
+        mkdir -p /tmp/extensions
+        git clone https://github.com/JeffreyXiang/CuMesh.git /tmp/extensions/CuMesh --recursive
+        pip install /tmp/extensions/CuMesh --no-build-isolation
+    fi
 fi
 
 if [ "$FLEXGEMM" = true ] ; then
-    mkdir -p /tmp/extensions
-    git clone https://github.com/JeffreyXiang/FlexGEMM.git /tmp/extensions/FlexGEMM --recursive
-    pip install /tmp/extensions/FlexGEMM --no-build-isolation
+    if [ "$PLATFORM" = "xpu" ] ; then
+        echo "[FLEXGEMM] Not needed on XPU (uses Open3D SYCL)"
+    else
+        mkdir -p /tmp/extensions
+        git clone https://github.com/JeffreyXiang/FlexGEMM.git /tmp/extensions/FlexGEMM --recursive
+        pip install /tmp/extensions/FlexGEMM --no-build-isolation
+    fi
 fi
 
 if [ "$OVOXEL" = true ] ; then
     mkdir -p /tmp/extensions
+    rm -rf /tmp/extensions/o-voxel
     cp -r o-voxel /tmp/extensions/o-voxel
-    pip install /tmp/extensions/o-voxel --no-build-isolation
+    if [ "$PLATFORM" = "xpu" ] ; then
+        FORCE_CUDA=0 BUILD_TARGET=xpu pip install /tmp/extensions/o-voxel --no-build-isolation \
+            --index-url https://download.pytorch.org/whl/xpu --extra-index-url https://pypi.org/simple
+    else
+        pip install /tmp/extensions/o-voxel --no-build-isolation
+    fi
 fi

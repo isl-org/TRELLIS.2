@@ -57,11 +57,12 @@ Data processing is streamlined for instant conversions that are fully **renderin
 
 ### Prerequisites
 - **System**: The code is currently tested only on **Linux**.
-- **Hardware**: An NVIDIA GPU with at least 24GB of memory is necessary. The code has been verified on NVIDIA A100 and H100 GPUs.  
-- **Software**:   
-  - The [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) is needed to compile certain packages. Recommended version is 12.4.  
-  - [Conda](https://docs.anaconda.com/miniconda/install/#quick-command-line-install) is recommended for managing dependencies.  
-  - Python version 3.8 or higher is required. 
+- **Hardware**: An NVIDIA GPU with at least 24GB of memory (verified on A100/H100), or an Intel GPU with at least 24GB of memory (verified on Intel Arc Pro B70).
+- **Software**:
+  - For **NVIDIA CUDA**: The [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit-archive) is needed to compile certain packages (recommended version 12.4).
+  - For **Intel XPU**: Intel GPU drivers with Level Zero support (no CUDA toolkit required; uses `torch+xpu`, PyTorch SDPA, and `open3d-xpu`).
+  - [Conda](https://docs.anaconda.com/miniconda/install/#quick-command-line-install) is recommended for managing dependencies.
+  - Python version 3.8 or higher is required (3.12 recommended for Intel XPU).
 
 ### Installation Steps
 1. Clone the repo:
@@ -82,8 +83,13 @@ Data processing is streamlined for instant conversions that are fully **renderin
     
     Create a new conda environment named `trellis2` and install the dependencies:
     ```sh
+    # NVIDIA CUDA:
     . ./setup.sh --new-env --basic --flash-attn --nvdiffrast --nvdiffrec --cumesh --o-voxel --flexgemm
+
+    # Intel XPU (installs torch+xpu, open3d-xpu, and o-voxel without CUDA):
+    . ./setup.sh --new-env --basic --o-voxel
     ```
+    On Intel XPU, set `export SYCL_CACHE_PERSISTENT=1` before running inference to cache compiled SYCL kernels across runs.
     The detailed usage of `setup.sh` can be found by running `. ./setup.sh --help`.
     ```sh
     Usage: setup.sh [OPTIONS]

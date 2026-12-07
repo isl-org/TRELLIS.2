@@ -7,20 +7,29 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BUILD_TARGET = os.environ.get("BUILD_TARGET", "auto")
 FORCE_CUDA = os.environ.get("FORCE_CUDA", "")
 
-if BUILD_TARGET == "cpu" or FORCE_CUDA == "0":
+if BUILD_TARGET == "cpu":
     USE_CUDA = False
+    USE_XPU = False
     IS_HIP = False
 elif BUILD_TARGET == "auto":
-    USE_CUDA = torch.cuda.is_available() or IS_HIP_EXTENSION
-    IS_HIP = IS_HIP_EXTENSION
+    USE_CUDA = (FORCE_CUDA != "0") and (torch.cuda.is_available() or IS_HIP_EXTENSION)
+    IS_HIP = IS_HIP_EXTENSION if USE_CUDA else False
+    USE_XPU = (not USE_CUDA) and hasattr(torch, "xpu") and torch.xpu.is_available()
 elif BUILD_TARGET == "cuda":
     USE_CUDA = True
+    USE_XPU = False
     IS_HIP = False
 elif BUILD_TARGET == "rocm":
     USE_CUDA = True
+    USE_XPU = False
     IS_HIP = True
+elif BUILD_TARGET == "xpu":
+    USE_CUDA = False
+    USE_XPU = True
+    IS_HIP = False
 else:
     USE_CUDA = False
+    USE_XPU = False
     IS_HIP = False
 
 if not IS_HIP:
@@ -86,6 +95,26 @@ elif HAS_EIGEN:
 else:
     ext_modules = []
 
+install_requires = [
+    "torch",
+    "numpy",
+    "plyfile",
+    "trimesh",
+    "tqdm",
+    "zstandard",
+    "easydict",
+]
+if USE_CUDA:
+    install_requires += [
+        "cumesh @ git+https://github.com/JeffreyXiang/CuMesh.git",
+        "flex_gemm @ git+https://github.com/JeffreyXiang/FlexGEMM.git",
+    ]
+elif USE_XPU:
+    install_requires += [
+        "open3d-xpu==0.20.0",
+        "xatlas",
+    ]
+
 setup(
     name="o_voxel",
     packages=[
@@ -93,6 +122,7 @@ setup(
         'o_voxel.convert',
         'o_voxel.io',
     ],
+    install_requires=install_requires,
     ext_modules=ext_modules,
     cmdclass={'build_ext': BuildExtension} if ext_modules else {},
 )
