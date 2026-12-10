@@ -1,9 +1,36 @@
 import math
+import os
 import torch
 import torch.nn as nn
 import open3d.ml.torch.ops as o3d_ops
 from .. import SparseTensor
 from ....utils.open3d_utils import Open3DSparseHashMap
+
+_O3D_HALF_CONV_CACHE = {}
+
+
+def _supports_native_half_conv(device: torch.device, dtype: torch.dtype) -> bool:
+    """Probe once whether the installed Open3D supports native fp16/bf16 sparse_conv on this device."""
+    if os.environ.get("TRELLIS_O3D_FP16_CONV", "1") != "1":
+        return False
+    if dtype not in (torch.float16, torch.bfloat16):
+        return False
+    key = (device.type, device.index, dtype)
+    if key in _O3D_HALF_CONV_CACHE:
+        return _O3D_HALF_CONV_CACHE[key]
+    try:
+        c_feats = torch.zeros((1, 8), dtype=dtype, device=device)
+        c_filt = torch.zeros((1, 8, 8), dtype=dtype, device=device)
+        c_empty = torch.empty((0,), dtype=dtype, device=device)
+        c_idx = torch.zeros((1,), dtype=torch.int32, device=device)
+        c_kidx = torch.zeros((1,), dtype=torch.uint8, device=device)
+        c_rs = torch.tensor([0, 1], dtype=torch.int64, device=device)
+        o3d_ops.sparse_conv(c_filt, c_feats, c_empty, c_idx, c_kidx, c_empty, c_rs, False, 64, False)
+        ok = True
+    except Exception:
+        ok = False
+    _O3D_HALF_CONV_CACHE[key] = ok
+    return ok
 
 
 def _build_submanifold_neighbor_cache(coords: torch.Tensor, kernel_size, dilation):
@@ -107,28 +134,38 @@ def sparse_conv3d_forward(self, x: SparseTensor) -> SparseTensor:
     orig_dtype = x.feats.dtype
     device = x.feats.device
 
-    # Open3D SparseConvSYCL currently dispatches float32; cast at boundary and restore orig_dtype
-    feats_f32 = x.feats.float().contiguous()
-    filters_f32 = self.weight.permute(1, 2, 3, 4, 0).reshape(-1, Ci, Co).float().contiguous()
-    empty_f32 = torch.empty((0,), dtype=torch.float32, device=device)
+    use_native_half = _supports_native_half_conv(device, orig_dtype)
+    run_dtype = orig_dtype if use_native_half else torch.float32
+    feats_run = x.feats.to(run_dtype).contiguous()
+    if not self.training:
+        w_key = (self.weight.data_ptr(), self.weight._version, device, run_dtype)
+        cached = getattr(self, "_o3d_filters_cache", None)
+        if cached is not None and cached[0] == w_key:
+            filters_run = cached[1]
+        else:
+            filters_run = self.weight.permute(1, 2, 3, 4, 0).reshape(-1, Ci, Co).to(run_dtype).contiguous()
+            self._o3d_filters_cache = (w_key, filters_run)
+    else:
+        filters_run = self.weight.permute(1, 2, 3, 4, 0).reshape(-1, Ci, Co).to(run_dtype).contiguous()
+    empty_run = torch.empty((0,), dtype=run_dtype, device=device)
 
-    out_f32 = o3d_ops.sparse_conv(
-        filters=filters_f32,
-        inp_features=feats_f32,
-        inp_importance=empty_f32,
+    out = o3d_ops.sparse_conv(
+        filters=filters_run,
+        inp_features=feats_run,
+        inp_importance=empty_run,
         neighbors_index=neighbors_index,
         neighbors_kernel_index=neighbors_kernel_index,
-        neighbors_importance=empty_f32,
+        neighbors_importance=empty_run,
         neighbors_row_splits=neighbors_row_splits,
         normalize=False,
-        max_temp_mem_MB=64,
+        max_temp_mem_MB=512,
         allow_tf32=False,
     )
 
     if self.bias is not None:
-        out_f32 = out_f32 + self.bias.float()
+        out = out + self.bias.to(run_dtype)
 
-    return x.replace(out_f32.to(orig_dtype))
+    return x.replace(out.to(orig_dtype))
 
 
 def sparse_inverse_conv3d_init(self, *args, **kwargs):

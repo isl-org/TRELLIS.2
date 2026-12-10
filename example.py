@@ -22,7 +22,6 @@ envmap = EnvMap(torch.tensor(
 
 # 2. Load Pipeline
 pipeline = Trellis2ImageTo3DPipeline.from_pretrained("microsoft/TRELLIS.2-4B")
-pipeline.low_vram = False
 pipeline.to(device)
 
 # 3. Load Image & Run

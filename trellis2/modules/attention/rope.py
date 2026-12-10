@@ -27,10 +27,14 @@ class RotaryPositionEmbedder(nn.Module):
     
     @staticmethod
     def apply_rotary_embedding(x: torch.Tensor, phases: torch.Tensor) -> torch.Tensor:
-        x_complex = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
-        x_rotated = x_complex * phases.unsqueeze(-2)
-        x_embed = torch.view_as_real(x_rotated).reshape(*x_rotated.shape[:-1], -1).to(x.dtype)
-        return x_embed
+        # Use real arithmetic instead of complex multiply so TorchInductor can fuse RoPE
+        x_pair = x.float().reshape(*x.shape[:-1], -1, 2)
+        p = torch.view_as_real(phases).unsqueeze(-3)
+        x_r, x_i = x_pair[..., 0], x_pair[..., 1]
+        p_r, p_i = p[..., 0], p[..., 1]
+        out_r = x_r * p_r - x_i * p_i
+        out_i = x_r * p_i + x_i * p_r
+        return torch.stack((out_r, out_i), dim=-1).reshape(*x.shape).to(x.dtype)
         
     def forward(self, indices: torch.Tensor) -> torch.Tensor:
         """

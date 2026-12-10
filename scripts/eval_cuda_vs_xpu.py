@@ -6,15 +6,32 @@ Variants:
   C: CUDA neural + Open3D to_glb (isolates Open3D postprocessing parity)
   D: XPU neural  + Open3D to_glb (end-to-end XPU)
 """
+import argparse
 import json
 import os
+import shutil
 import struct
+import subprocess
+import sys
 import numpy as np
 import torch
 import trimesh
 import open3d as o3d
 from PIL import Image, ImageDraw
 from scipy.spatial import cKDTree
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from hy3d_bench_eval import (
+    compute_face_curvature_deg,
+    compute_mesh_metrics,
+    compute_uv_metrics,
+    compute_vertex_normals_np,
+    compute_view_metrics,
+    sample_surface_points_and_normals,
+    surface_distance_metrics,
+)
 
 
 def cos_sim(a: torch.Tensor, b: torch.Tensor) -> float:
@@ -114,7 +131,26 @@ def chamfer_and_hausdorff(pts_a: np.ndarray, pts_b: np.ndarray) -> dict:
     }
 
 
-def inspect_glb(path: str) -> tuple:
+def run_gltf_validator(path: str) -> dict:
+    """Run Khronos gltf_validator if installed on PATH."""
+    exe = shutil.which("gltf_validator") or shutil.which("gltf-validator")
+    if not exe:
+        return {"status": "not_installed"}
+    try:
+        proc = subprocess.run([exe, "-o", path], capture_output=True, text=True, timeout=60)
+        data = json.loads(proc.stdout) if proc.stdout.strip().startswith("{") else {}
+        issues = data.get("issues", {})
+        return {
+            "status": "ok" if issues.get("numErrors", 0) == 0 else "errors",
+            "errors": int(issues.get("numErrors", 0)),
+            "warnings": int(issues.get("numWarnings", 0)),
+            "hints": int(issues.get("numHints", 0)),
+        }
+    except Exception as e:
+        return {"status": f"error: {e}"}
+
+
+def inspect_glb(path: str, check_self_intersections: bool = False) -> tuple:
     scene = trimesh.load(path)
     g = list(scene.geometry.values())[0]
     v = np.asarray(g.vertices, dtype=np.float32)
@@ -124,22 +160,21 @@ def inspect_glb(path: str) -> tuple:
     albedo = np.array(g.visual.material.baseColorTexture)[..., :3]
     mr = np.array(g.visual.material.metallicRoughnessTexture)
 
-    e0 = v[f[:, 1]] - v[f[:, 0]]
-    e1 = v[f[:, 2]] - v[f[:, 0]]
-    e2 = v[f[:, 2]] - v[f[:, 1]]
-    fn = np.cross(e0, e1)
-    fn_u = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
-    l0, l1, l2 = np.linalg.norm(e0, axis=1), np.linalg.norm(e1, axis=1), np.linalg.norm(e2, axis=1)
-    max_e = np.maximum(np.maximum(l0, l1), l2)
-    min_e = np.minimum(np.minimum(l0, l1), l2)
-    aspect = max_e / np.maximum(min_e, 1e-8)
-    norms = np.linalg.norm(vn, axis=1)
-    vdot = (vn[f[:, 0]] * fn_u).sum(axis=1)
-
+    # Welded mesh for topology/manifold checks (GLB splits vertices at UV seams)
     m_weld = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(v), o3d.utility.Vector3iVector(f))
     m_weld.remove_duplicated_vertices()
-    _, c_n, _ = m_weld.cluster_connected_triangles()
-    c_n = np.asarray(c_n)
+    v_w = np.asarray(m_weld.vertices, dtype=np.float64)
+    f_w = np.asarray(m_weld.triangles, dtype=np.int32)
+    mesh_m = compute_mesh_metrics(v_w, f_w, check_self_intersections=check_self_intersections)
+    uv_m = compute_uv_metrics(f.astype(np.int32), uv, v_3d=v)
+
+    norms = np.linalg.norm(vn, axis=1)
+    non_unit_normals = int(np.sum(np.abs(norms - 1.0) > 1e-4))
+    e0 = v[f[:, 1]] - v[f[:, 0]]
+    e1 = v[f[:, 2]] - v[f[:, 0]]
+    fn = np.cross(e0, e1)
+    fn_u = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    vdot = (vn[f[:, 0]] * fn_u).sum(axis=1)
 
     m_t = o3d.t.io.read_triangle_mesh(path)
     o3d_tex = {k: list(t.as_tensor().shape) for k, t in m_t.material.texture_maps.items()} if m_t.material.is_valid() else {}
@@ -148,19 +183,62 @@ def inspect_glb(path: str) -> tuple:
         "file_mb": round(os.path.getsize(path) / (1024 * 1024), 2),
         "verts": int(len(v)),
         "faces": int(len(f)),
-        "welded_verts": int(len(m_weld.vertices)),
-        "components": int(len(c_n)),
-        "largest_comp_faces": int(c_n.max()) if len(c_n) else 0,
-        "edge_manifold": bool(m_weld.is_edge_manifold()),
-        "vertex_manifold": bool(m_weld.is_vertex_manifold()),
-        "non_unit_normals": int(np.sum(np.abs(norms - 1.0) > 1e-4)),
-        "degenerate_faces": int(np.sum((f[:, 0] == f[:, 1]) | (f[:, 1] == f[:, 2]) | (f[:, 0] == f[:, 2]))),
+        "welded_verts": int(len(v_w)),
+        "components": mesh_m["components"],
+        "non_manifold_edges": mesh_m["non_manifold_edges"],
+        "non_manifold_vertices": mesh_m["non_manifold_vertices"],
+        "boundary_edges": mesh_m["boundary_edges"],
+        "self_intersections": mesh_m["self_intersections"],
+        "degenerate_faces": mesh_m["degenerate_faces"],
+        "non_unit_normals": non_unit_normals,
         "flipped_winding_pct": round(100.0 * float((vdot < 0).mean()), 2),
-        "edge_p50_p95_p99_max": [round(float(x), 5) for x in np.percentile(max_e, [50, 95, 99, 100])],
-        "aspect_p50_p95_p99": [round(float(x), 2) for x in np.percentile(aspect, [50, 95, 99])],
+        "min_angle_p01_deg": mesh_m["min_angle_p01_deg"],
+        "min_angle_min_deg": mesh_m["min_angle_min_deg"],
+        "edge_p50_p95_p99_max": [mesh_m["edge_p50"], mesh_m["edge_p95"], mesh_m["edge_p99"], mesh_m["edge_max"]],
+        "aspect_p50_p95_p99": [mesh_m["aspect_p50"], mesh_m["aspect_p95"], mesh_m["aspect_p99"]],
+        "sliver_pct": mesh_m["sliver_pct"],
+        "sharp_edge_ratio": mesh_m["sharp_edge_ratio"],
+        **uv_m,
+        "gltf_validator": run_gltf_validator(path),
         "o3d_loaded_textures": o3d_tex,
     }
     return stats, (v, f, vn, uv, albedo, mr)
+
+
+def render_raw_mesh_views(v: np.ndarray, f: np.ndarray, eyes, res: int = 512, fov: float = 40.0) -> dict:
+    """Render clay & normal maps for untextured high-res raw mesh (00_raw) using the same camera rig."""
+    v32 = np.ascontiguousarray(v, dtype=np.float32)
+    f32 = np.ascontiguousarray(f, dtype=np.uint32)
+    vn = compute_vertex_normals_np(v32, f32.astype(np.int32))
+    rc = o3d.t.geometry.RaycastingScene()
+    rc.add_triangles(o3d.core.Tensor(v32), o3d.core.Tensor(f32))
+    light = np.array([0.4, 0.6, 0.7], dtype=np.float32)
+    light /= np.linalg.norm(light)
+
+    out = {"clay": [], "normal": [], "mask": []}
+    for eye in eyes:
+        rays = o3d.t.geometry.RaycastingScene.create_rays_pinhole(
+            fov_deg=fov, center=[0, 0, 0], eye=eye, up=[0, 1, 0], width_px=res, height_px=res
+        )
+        ans = rc.cast_rays(rays)
+        hit = np.isfinite(ans["t_hit"].numpy())
+        pids = ans["primitive_ids"].numpy()[hit]
+        bary = ans["primitive_uvs"].numpy()[hit]
+        w0 = 1.0 - bary[:, 0] - bary[:, 1]
+        n_s = w0[:, None] * vn[f32[pids, 0]] + bary[:, 0:1] * vn[f32[pids, 1]] + bary[:, 1:2] * vn[f32[pids, 2]]
+        n_s /= np.maximum(np.linalg.norm(n_s, axis=1, keepdims=True), 1e-8)
+
+        img_clay = np.zeros((res, res, 3), dtype=np.uint8)
+        ndotl = np.clip(np.abs((n_s * light).sum(axis=1)), 0.0, 1.0)
+        img_clay[hit] = (ndotl[:, None] * 255).astype(np.uint8)
+
+        img_norm = np.zeros((res, res, 3), dtype=np.uint8)
+        img_norm[hit] = (np.clip(n_s * 0.5 + 0.5, 0.0, 1.0) * 255).astype(np.uint8)
+
+        out["clay"].append(img_clay)
+        out["normal"].append(img_norm)
+        out["mask"].append(hit)
+    return out
 
 
 def render_views(mesh_tuple, eyes, res: int = 512, fov: float = 40.0) -> dict:
@@ -210,25 +288,14 @@ def render_views(mesh_tuple, eyes, res: int = 512, fov: float = 40.0) -> dict:
 
 
 def image_metrics(imgs_a, imgs_b) -> dict:
-    psnrs, maes, ssims = [], [], []
-    for a, b in zip(imgs_a, imgs_b):
-        af = a.astype(np.float32) / 255.0
-        bf = b.astype(np.float32) / 255.0
-        mse = float(np.mean((af - bf) ** 2))
-        mae = float(np.mean(np.abs(af - bf)))
-        psnr = 10.0 * np.log10(1.0 / max(mse, 1e-10))
-        # Global SSIM approximation per channel
-        c1, c2 = 0.01 ** 2, 0.03 ** 2
-        mu_a, mu_b = af.mean(), bf.mean()
-        va, vb = af.var(), bf.var()
-        cov = float(np.mean((af - mu_a) * (bf - mu_b)))
-        ssim = ((2 * mu_a * mu_b + c1) * (2 * cov + c2)) / ((mu_a ** 2 + mu_b ** 2 + c1) * (va + vb + c2))
-        psnrs.append(psnr)
-        maes.append(mae)
-        ssims.append(float(ssim))
+    a_f = [a.astype(np.float32) / 255.0 for a in imgs_a]
+    b_f = [b.astype(np.float32) / 255.0 for b in imgs_b]
+    vm = compute_view_metrics(a_f, b_f)
+    maes = [float(np.mean(np.abs(a - b))) for a, b in zip(a_f, b_f)]
     return {
-        "psnr_db": round(float(np.mean(psnrs)), 2),
-        "ssim": round(float(np.mean(ssims)), 4),
+        "psnr_db": vm["psnr"],
+        "ssim": vm["ssim"],
+        "edge_f1": vm["edge_f1"],
         "mae": round(float(np.mean(maes)), 4),
     }
 
@@ -248,7 +315,100 @@ def make_contact_sheet(renders_by_key, keys, labels, mode: str, view_indices, ou
     canvas.save(out_path)
 
 
+def eval_glbs_vs_raw(raw_pt: str, glb_map: dict, out_json: str, check_si: bool = False, res: int = 512):
+    """Evaluate one or more GLBs directly against the high-res 00_raw O-Voxel mesh (plus pairwise if >=2)."""
+    raw_d = torch.load(raw_pt, map_location="cpu", weights_only=False)
+    v_raw = raw_d["vertices"].float().numpy()
+    f_raw = raw_d["faces"].int().numpy()
+    # Apply the same Y-up rotation as to_glb (z -> -y, y -> z) so GLB and raw_mesh align!
+    v_raw_yup = np.stack([v_raw[:, 0], v_raw[:, 2], -v_raw[:, 1]], axis=1).astype(np.float32)
+
+    m_raw = compute_mesh_metrics(v_raw_yup, f_raw, check_self_intersections=False)
+    curv_raw_faces = compute_face_curvature_deg(v_raw_yup, f_raw)
+    pts_raw, fn_raw, curv_raw = sample_surface_points_and_normals(
+        v_raw_yup, f_raw, n_pts=100000, seed=0, face_curv=curv_raw_faces
+    )
+
+    eyes = []
+    for i in range(8):
+        ang = 2.0 * np.pi * i / 8.0
+        eyes.append([float(1.65 * np.sin(ang)), 0.28, float(1.65 * np.cos(ang))])
+    raw_renders = render_raw_mesh_views(v_raw_yup, f_raw, eyes, res=res)
+
+    glb_stats = {}
+    vs_raw = {}
+    renders = {}
+    pts_map = {}
+    for label, path in glb_map.items():
+        stats, mesh_tuple = inspect_glb(path, check_self_intersections=check_si)
+        v_g, f_g = mesh_tuple[0], mesh_tuple[1].astype(np.int32)
+        stats["components_delta_vs_raw"] = int(stats["components"] - m_raw["components"])
+        stats["sharp_edge_retention_vs_raw"] = (
+            round(stats["sharp_edge_ratio"] / m_raw["sharp_edge_ratio"], 3)
+            if m_raw["sharp_edge_ratio"] > 1e-4 else 1.0
+        )
+        glb_stats[label] = stats
+
+        pts_g, fn_g = sample_surface_points_and_normals(v_g, f_g, n_pts=100000, seed=10)
+        pts_map[label] = (pts_g, fn_g)
+        d_raw = surface_distance_metrics(pts_g, fn_g, pts_raw, fn_raw, curv_b=curv_raw)
+        renders[label] = render_views(mesh_tuple, eyes, res=res)
+        img_vs_raw = {
+            mode: image_metrics(renders[label][mode], raw_renders[mode])
+            for mode in ("clay", "normal")
+        }
+        vs_raw[label] = {"geom": d_raw, "views": img_vs_raw}
+
+    pairwise = {}
+    labels = list(glb_map.keys())
+    if len(labels) >= 2:
+        ref = labels[0]
+        for other in labels[1:]:
+            pairwise[f"{ref}_vs_{other}"] = {
+                "geom": surface_distance_metrics(pts_map[other][0], pts_map[other][1], pts_map[ref][0], pts_map[ref][1]),
+                "views": {
+                    mode: image_metrics(renders[ref][mode], renders[other][mode])
+                    for mode in ("albedo", "clay", "normal")
+                },
+            }
+
+    out = {
+        "raw_mesh": {
+            "path": raw_pt,
+            "verts": m_raw["verts"],
+            "faces": m_raw["faces"],
+            "components": m_raw["components"],
+            "sharp_edge_ratio": m_raw["sharp_edge_ratio"],
+        },
+        "glb_stats": glb_stats,
+        "vs_raw": vs_raw,
+        "pairwise": pairwise,
+    }
+    if out_json:
+        os.makedirs(os.path.dirname(os.path.abspath(out_json)), exist_ok=True)
+        with open(out_json, "w") as fp:
+            json.dump(out, fp, indent=2)
+    print(json.dumps(out, indent=2))
+    return out
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw-pt", default=None, help="Path to 00_raw O-Voxel raw_mesh.pt for direct raw-GT eval.")
+    ap.add_argument("--glbs", nargs="+", default=None, help="label=path pairs (e.g. A_cumesh=/tmp/parity_cuda/A_cuda_cuda.glb)")
+    ap.add_argument("--out-json", default="/tmp/parity_summary.json")
+    ap.add_argument("--check-si", action="store_true")
+    ap.add_argument("--res", type=int, default=512)
+    args = ap.parse_args()
+
+    if args.raw_pt and args.glbs:
+        glb_map = {}
+        for item in args.glbs:
+            k, p = item.split("=", 1)
+            glb_map[k] = p
+        eval_glbs_vs_raw(args.raw_pt, glb_map, args.out_json, check_si=args.check_si, res=args.res)
+        return
+
     cuda_dir = "/tmp/parity_cuda"
     xpu_dir = "/tmp/parity_xpu"
     out_docs = "/home/ssheorey/code/TRELLIS.2/docs"
@@ -270,7 +430,7 @@ def main():
     meshes = {}
     pts = {}
     for k, p in glb_paths.items():
-        glb_stats[k], meshes[k] = inspect_glb(p)
+        glb_stats[k], meshes[k] = inspect_glb(p, check_self_intersections=args.check_si)
         pts[k] = sample_surface_points(meshes[k][0], meshes[k][1], 100000, seed=10)
     print(json.dumps(glb_stats, indent=2))
 

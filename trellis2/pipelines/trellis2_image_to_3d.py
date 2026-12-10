@@ -1,3 +1,4 @@
+import os
 from typing import *
 import torch
 import torch.nn as nn
@@ -133,6 +134,26 @@ class Trellis2ImageTo3DPipeline(Pipeline):
 
         return pipeline
 
+    def compile_models(self) -> None:
+        """Apply torch.compile to the DiT flow models (opt-in via TRELLIS_COMPILE=1)."""
+        if getattr(self, "_models_compiled", False):
+            return
+        if "sparse_structure_flow_model" in self.models:
+            self.models["sparse_structure_flow_model"] = torch.compile(
+                self.models["sparse_structure_flow_model"]
+            )
+        for name in (
+            "shape_slat_flow_model_512",
+            "shape_slat_flow_model_1024",
+            "tex_slat_flow_model_512",
+            "tex_slat_flow_model_1024",
+        ):
+            m = self.models.get(name)
+            if m is not None and hasattr(m, "blocks"):
+                for i, blk in enumerate(m.blocks):
+                    m.blocks[i] = torch.compile(blk)
+        self._models_compiled = True
+
     def to(self, device: torch.device) -> None:
         self._device = device
         if not self.low_vram:
@@ -141,6 +162,8 @@ class Trellis2ImageTo3DPipeline(Pipeline):
                 self.image_cond_model.to(device)
             if self.rembg_model is not None:
                 self.rembg_model.to(device)
+        if os.environ.get("TRELLIS_COMPILE", "0") == "1":
+            self.compile_models()
 
     def preprocess_image(self, input: Image.Image) -> Image.Image:
         """

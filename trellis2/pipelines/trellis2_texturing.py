@@ -93,7 +93,11 @@ class Trellis2TexturingPipeline(Pipeline):
         pipeline.tex_slat_normalization = args['tex_slat_normalization']
 
         pipeline.image_cond_model = getattr(image_feature_extractor, args['image_cond_model']['name'])(**args['image_cond_model']['args'])
-        pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+        try:
+            pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+        except Exception as e:
+            print(f"[WARNING] Could not load rembg_model ({e}); pre-segmented RGBA images are still supported.")
+            pipeline.rembg_model = None
 
         pipeline.low_vram = args.get('low_vram', True)
         pipeline.pbr_attr_layout = {
