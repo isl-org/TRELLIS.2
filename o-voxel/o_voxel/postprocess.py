@@ -1,3 +1,47 @@
+"""O-Voxel mesh post-processing and GLB export (dual-backend: CUDA CuMesh + Open3D).
+
+`to_glb()` automatically dispatches between:
+  1. CUDA backend (`cumesh` + `nvdiffrast` + `flex_gemm`) when `vertices.device.type == 'cuda'`
+     and all CUDA extensions are available.
+  2. Open3D backend (`_to_glb_open3d`, `SYCL:0` / `CUDA:0` / `CPU:0`, controlled by
+     `TRELLIS_MESH_DEVICE=auto|sycl|cuda|cpu`) on XPU, CPU, or when CUDA extensions are absent.
+
+Open3D `_to_glb_open3d` Algorithm Workflow & Parameter Values (`remesh=False`):
+  1. Initial Hole Fill (CPU VTK):
+     - `fill_holes(hole_size=0.015)` (bounding-sphere radius `0.015` -> diameter `0.03`).
+  2. Reference BVH (CPU Embree):
+     - `RaycastingScene` on the pre-decimation mesh + unit face normals `orig_fn`.
+  3. Two-Stage Parallel QEM Decimation & Cleanup (device-resident on `mesh_dev`):
+     - Pre-QEM `repair_non_manifold_edges()` is intentionally omitted (matching `CuMesh`).
+     - Stage 1 (if `F > 3 * decimation_target`):
+       `simplify_quadric_decimation(3 * decimation_target, maximum_error=1.0,
+       boundary_weight=10.0, lambda_edge_length=0.0, lambda_skinny=1e-6)` ->
+       clean (`remove_duplicated_triangles`, `repair_non_manifold_edges`,
+       `remove_small_connected_components(min_area=1e-6)`) -> `fill_holes(0.015)` -> clean.
+     - Stage 2 (if `F > decimation_target`):
+       `simplify_quadric_decimation(decimation_target, maximum_error=1.0,
+       boundary_weight=10.0, lambda_edge_length=0.0, lambda_skinny=1e-6)` -> clean.
+     - Final `fill_holes(0.015)` -> clean -> `orient_triangles(ref_fn)` (signed parity
+       Union-Find + closed-shell volume + Embree closest-point ref normals for open shells) ->
+       `remove_unreferenced_vertices()`.
+  4. Semantic UV Parameterization:
+     - `compute_charts(threshold_cone_half_angle_rad=pi/2, refine_iterations=0,
+       global_iterations=1, smooth_strength=1.0)` -> `compute_uvatlas(size=texture_size,
+       gutter=2.0, max_stretch=1/6, parallel_partitions=TRELLIS_UV_MAX_PARTS[12])`
+       with `xatlas.parametrize` fallback.
+     - `compute_vertex_normals(normalized=True, crease_angle_deg=35.0)` after UV unwrap,
+       followed by `_split_uv_seams()`.
+  5. Texture Baking & Export:
+     - `bake_vertex_attr_textures` -> Embree `compute_closest_points` -> `open3d_grid_sample_3d`
+       (`trilinear`) -> `cv2.inpaint` (`TELEA`, radius 3 albedo / 1 PBR) -> Y-up `trimesh` GLB.
+
+CUDA `to_glb` Workflow (`remesh=False`):
+  - `CuMesh::fill_holes(max_hole_perimeter=3e-2)` -> `cuBVH` -> `simplify(3*target)` ->
+    cleanup (`remove_duplicate_faces`, `repair_non_manifold_edges`,
+    `remove_small_connected_components(1e-5)`, `fill_holes(3e-2)`) -> `simplify(target)` ->
+    cleanup -> `unify_face_orientations()` -> `uv_unwrap(compute_charts + xatlas)` ->
+    `dr.rasterize` + `bvh.unsigned_distance` + `grid_sample_3d` -> `cv2.inpaint` -> GLB.
+"""
 import os
 import time
 from typing import *
@@ -154,7 +198,7 @@ def _to_glb_open3d(
     def _clean_tensor_mesh(tm):
         tm.remove_duplicated_triangles()
         tm.repair_non_manifold_edges()
-        tm.remove_small_connected_components(1e-5, 0, True)
+        tm.remove_small_connected_components(1e-6, 0, True)
 
     def _fill_holes_tensor(tm, hole_size: float = 0.015):
         if int(tm.triangle.indices.shape[0]) == 0:
@@ -168,8 +212,9 @@ def _to_glb_open3d(
             int(decimation_target * 3),
             maximum_error=1.0,
             boundary_weight=10.0,
-            lambda_edge_length=1e-2,
-            lambda_skinny=1e-3,
+            lambda_edge_length=0.0,
+            lambda_skinny=1e-6,
+            max_passes=256,
         )
         _clean_tensor_mesh(t_mesh)
         t_mesh = _fill_holes_tensor(t_mesh, 0.015)
@@ -181,8 +226,9 @@ def _to_glb_open3d(
             int(decimation_target),
             maximum_error=1.0,
             boundary_weight=10.0,
-            lambda_edge_length=1e-2,
-            lambda_skinny=1e-3,
+            lambda_edge_length=0.0,
+            lambda_skinny=1e-6,
+            max_passes=256,
         )
         _clean_tensor_mesh(t_mesh)
     _mark("4b_qem_1x")
@@ -211,7 +257,6 @@ def _to_glb_open3d(
     # 4. UV Parameterization (ComputeCharts + ComputeUVAtlas global pack, with xatlas fallback)
     if use_tqdm:
         pbar.set_description("Parameterizing new mesh")
-    t_mesh.compute_vertex_normals()
     t_mesh.compute_charts(
         threshold_cone_half_angle_rad=float(mesh_cluster_threshold_cone_half_angle_rad),
         refine_iterations=int(mesh_cluster_refine_iterations),
@@ -229,6 +274,7 @@ def _to_glb_open3d(
             parallel_partitions=max_parts,
             nthreads=0,
         )
+        t_mesh_cpu.compute_vertex_normals(True, 35.0)
         v_raw = t_mesh_cpu.vertex.positions.numpy().copy()
         f_raw = t_mesh_cpu.triangle.indices.numpy().copy()
         n_raw = t_mesh_cpu.vertex.normals.numpy().copy()
@@ -236,6 +282,7 @@ def _to_glb_open3d(
         vertices_np, faces_np, normals_np, uvs_np = _split_uv_seams(v_raw, f_raw, n_raw, tri_uvs)
     except Exception:
         import xatlas
+        t_mesh_cpu.compute_vertex_normals(True, 35.0)
         v_clean = t_mesh_cpu.vertex.positions.numpy().copy()
         f_clean = t_mesh_cpu.triangle.indices.numpy().copy()
         n_clean = t_mesh_cpu.vertex.normals.numpy().copy()
