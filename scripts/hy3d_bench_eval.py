@@ -720,16 +720,25 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
     mesh_dev_env = os.environ.get("TRELLIS_MESH_DEVICE", "").strip().lower()
     if mesh_dev_env in ("cpu", "cpu:0"):
         mesh_dev = cpu_dev
+    elif mesh_dev_env in ("cuda", "cuda:0"):
+        mesh_dev = o3d.core.Device("CUDA:0")
+    elif mesh_dev_env in ("sycl", "sycl:0"):
+        mesh_dev = o3d.core.Device("SYCL:0")
     else:
-        try:
-            mesh_dev = o3d.core.Device("SYCL:0")
-        except Exception:
-            mesh_dev = cpu_dev
+        mesh_dev = cpu_dev
+        for dev_str in ("SYCL:0", "CUDA:0"):
+            try:
+                cand = o3d.core.Device(dev_str)
+                _ = o3d.core.Tensor([0], o3d.core.int32, cand)
+                mesh_dev = cand
+                break
+            except Exception:
+                pass
 
     def _clean_t(tm):
         tm.remove_duplicated_triangles()
         tm.repair_non_manifold_edges()
-        tm.remove_small_connected_components(1e-5, 0, True)
+        tm.remove_small_connected_components(1e-6, 0, True)
 
     def _fill_t(tm, hole_size: float = 0.015):
         if int(tm.triangle.indices.shape[0]) == 0:
@@ -779,8 +788,9 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
             int(decimation_target * 3),
             maximum_error=1.0,
             boundary_weight=10.0,
-            lambda_edge_length=1e-2,
-            lambda_skinny=1e-3,
+            lambda_edge_length=0.0,
+            lambda_skinny=1e-6,
+            max_passes=256,
         )
         _clean_t(t_m3)
         t_m3 = _fill_t(t_m3, 0.015)
@@ -791,8 +801,9 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
             int(decimation_target),
             maximum_error=1.0,
             boundary_weight=10.0,
-            lambda_edge_length=1e-2,
-            lambda_skinny=1e-3,
+            lambda_edge_length=0.0,
+            lambda_skinny=1e-6,
+            max_passes=256,
         )
         _clean_t(t_m3)
 
@@ -808,15 +819,10 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
         ref_fn_t = o3d.core.Tensor(np.ascontiguousarray(ref_fn[pids], dtype=np.float32), dtype=o3d.core.float32, device=mesh_dev)
         t_m3.orient_triangles(ref_fn_t)
     t_m3.remove_unreferenced_vertices()
-    t_m3.compute_vertex_normals()
-    v3 = np.ascontiguousarray((t_m3.vertex.positions if t_m3.device == cpu_dev else t_m3.vertex.positions.to(cpu_dev)).numpy(), dtype=np.float32)
-    f3 = np.ascontiguousarray((t_m3.triangle.indices if t_m3.device == cpu_dev else t_m3.triangle.indices.to(cpu_dev)).numpy(), dtype=np.int32)
-    vn3 = np.ascontiguousarray((t_m3.vertex.normals if t_m3.device == cpu_dev else t_m3.vertex.normals.to(cpu_dev)).numpy(), dtype=np.float32)
-    timings["s3"] = round(time.time() - t0, 3)
-    stages["03_decimated"] = (v3, f3, vn3)
 
-    # Stage 04: UV Parameterization (ComputeCharts + ComputeUVAtlas global pack, with xatlas fallback)
-    t0 = time.time()
+    # Stage 04: UV Parameterization on unsplit manifold mesh (ComputeCharts + ComputeUVAtlas, with xatlas fallback)
+    # Run UV parameterization before 45 deg crease-normal splitting so UVAtlas sees true manifold connectivity.
+    t_uv0 = time.time()
     texture_size = 2048
     t_m3.compute_charts(
         threshold_cone_half_angle_rad=float(np.radians(90.0)),
@@ -824,7 +830,15 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
         global_iterations=1,
         smooth_strength=1.0,
     )
-    t_m4_cpu = t_m3 if t_m3.device == cpu_dev else t_m3.to(cpu_dev)
+    t_m4_cpu = t_m3.clone() if t_m3.device == cpu_dev else t_m3.to(cpu_dev)
+    t_m3.compute_vertex_normals(True, 35.0)
+    v3 = np.ascontiguousarray((t_m3.vertex.positions if t_m3.device == cpu_dev else t_m3.vertex.positions.to(cpu_dev)).numpy(), dtype=np.float32)
+    f3 = np.ascontiguousarray((t_m3.triangle.indices if t_m3.device == cpu_dev else t_m3.triangle.indices.to(cpu_dev)).numpy(), dtype=np.int32)
+    vn3 = np.ascontiguousarray((t_m3.vertex.normals if t_m3.device == cpu_dev else t_m3.vertex.normals.to(cpu_dev)).numpy(), dtype=np.float32)
+    timings["s3"] = round(time.time() - t0, 3)
+    stages["03_decimated"] = (v3, f3, vn3)
+
+    t0 = t_uv0
     try:
         t_m4_cpu.compute_uvatlas(
             size=texture_size,
@@ -833,6 +847,7 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
             parallel_partitions=12,
             nthreads=0,
         )
+        t_m4_cpu.compute_vertex_normals(True, 35.0)
         v_raw4 = t_m4_cpu.vertex.positions.numpy().copy()
         f_raw4 = t_m4_cpu.triangle.indices.numpy().copy()
         n_raw4 = t_m4_cpu.vertex.normals.numpy().copy()
@@ -1135,19 +1150,35 @@ def _eval_one_entry(args_tuple):
     return rec
 
 
-def evaluate_backend(manifest_path: str, backend: str, out_json: str, render_clay: bool = True, check_si: bool = False, workers: int = 1):
+def evaluate_backend(manifest_path: str, backend: str, out_json: str, render_clay: bool = True, check_si: bool = False, workers: int = 1, resume: bool = False, max_new: int = 0):
+    import gc
     with open(manifest_path, "r") as f:
         manifest = json.load(f)
 
-    tasks = [(i, len(manifest), e, backend, render_clay, check_si) for i, e in enumerate(manifest)]
+    os.makedirs(os.path.dirname(os.path.abspath(out_json)), exist_ok=True)
+    results = []
+    done_ids = set()
+    if resume and os.path.exists(out_json):
+        with open(out_json, "r") as f:
+            results = json.load(f)
+        done_ids = {r["id"] for r in results if "error" not in r}
+        print(f"Resuming from {out_json}: {len(done_ids)}/{len(manifest)} already done")
+
+    tasks = [(i, len(manifest), e, backend, render_clay, check_si) for i, e in enumerate(manifest) if e["id"] not in done_ids]
+    if max_new > 0:
+        tasks = tasks[:max_new]
     if workers > 1 and backend == "open3d":
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(max_workers=workers) as ex:
-            results = list(ex.map(_eval_one_entry, tasks))
+            results.extend(list(ex.map(_eval_one_entry, tasks)))
     else:
-        results = [_eval_one_entry(t) for t in tasks]
+        for idx, t in enumerate(tasks):
+            results.append(_eval_one_entry(t))
+            gc.collect()
+            if (idx + 1) % 10 == 0:
+                with open(out_json, "w") as f:
+                    json.dump(results, f, indent=2)
 
-    os.makedirs(os.path.dirname(os.path.abspath(out_json)), exist_ok=True)
     with open(out_json, "w") as f:
         json.dump(results, f, indent=2)
     print(f"Saved {len(results)} records to {out_json}")
@@ -1361,14 +1392,20 @@ def main():
     ap.add_argument("--max-faces", type=int, default=1600000)
     ap.add_argument("--manifest", default="docs/hy3d_bench/benchmark_manifest.json")
     ap.add_argument("--backend", choices=["open3d", "cumesh"], default="open3d")
+    ap.add_argument("--device", choices=["auto", "cpu", "sycl", "cuda"], default="auto")
     ap.add_argument("--out-json", default="docs/hy3d_bench/results_open3d.json")
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--check-si", action="store_true")
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--max-new", type=int, default=0)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--open3d-json", default="docs/hy3d_bench/results_open3d.json")
     ap.add_argument("--cumesh-json", default="docs/hy3d_bench/results_cumesh.json")
     ap.add_argument("--out-dir", default="docs/hy3d_bench")
     args = ap.parse_args()
+
+    if args.device != "auto":
+        os.environ["TRELLIS_MESH_DEVICE"] = args.device
 
     if args.select:
         select_stratified_manifest(
@@ -1386,6 +1423,8 @@ def main():
             render_clay=(not args.no_render),
             check_si=args.check_si,
             workers=args.workers,
+            resume=args.resume,
+            max_new=args.max_new,
         )
     if args.summarize:
         generate_summary(args.open3d_json, args.cumesh_json, args.out_dir)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render clay comparison strips (Original | Before Fixes | After Fixes) for selected HY3D-Bench & O-Voxel meshes."""
+"""Render clay comparison strips (Original 00_raw | Legacy Phase 1 | New WS2d SYCL:0) for worst & best HY3D-Bench + O-Voxel meshes."""
 import json
 import os
 import sys
@@ -12,17 +12,16 @@ sys.path.insert(0, REPO_ROOT)
 sys.path.insert(0, os.path.join(REPO_ROOT, "o-voxel"))
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 
-from hy3d_bench_eval import load_entry_mesh, compute_mesh_metrics, compute_vertex_normals_np
-from o_voxel.postprocess import _clean_legacy_mesh, _fill_holes_legacy, _unify_face_orientations_bfs
+from hy3d_bench_eval import load_entry_mesh, compute_mesh_metrics, compute_vertex_normals_np, run_open3d_stages
 
 
 SELECTED = [
-    ("ffd3c60d050b", "Worst Baseline Sliver #1 (01_thin_shells: ap99 262.9 -> 7.5)"),
-    ("fff42329919c", "Worst Baseline Sliver #2 (01_thin_shells: ap99 230.8 -> 7.9)"),
-    ("ovox_parity_cud", "T.png O-Voxel (Worst Flipped 16.9% -> 5.0%, Chamfer +0.00026)"),
-    ("ffdaa8c87fc4", "Worst Remaining Sliver + NC -0.0042 (02_hard_surface: ap99 58.3 -> 15.2)"),
-    ("ffd01e24ee02", "Worst NC Regression -0.0051 (01_thin_shells: ap99 85.8 -> 11.2)"),
-    ("ffe7656ef552", "Worst Flip Regression +0.11% (01_thin_shells: ap99 77.4 -> 12.2)"),
+    ("ffe7656ef552", "Worst WS2d Clay SSIM #1 (01_thin_shells: SSIM=0.706, ap99=3.36)"),
+    ("ffe55de4381b", "Worst WS2d Clay SSIM #2 (01_thin_shells: SSIM=0.753, ef1=0.692)"),
+    ("ffff64c7f7ba", "Worst Hard-Surface SSIM + SI (02_hard_surface: SSIM=0.854, SI=10.4K)"),
+    ("ovox_parity_cud", "T.png O-Voxel (06_trellis2_ovoxel: ap99=10.42, flip=4.2%, SSIM=0.888)"),
+    ("ffd3c60d050b", "Worst Phase-1 Sliver Fixed (01_thin_shells: ap99 262.9 -> WS2d)"),
+    ("ffd5655963d2", "Best Multi-Part Fidelity (03_multi_part: SSIM=0.9992, ap99=3.16)"),
 ]
 
 
@@ -53,12 +52,11 @@ def run_before_fixes(v_raw, f_raw, target):
 
     v = np.ascontiguousarray(np.asarray(m.vertices), dtype=np.float32)
     f = np.ascontiguousarray(np.asarray(m.triangles), dtype=np.int32)
-    # Old BFS without ref_scene
-    f = _unify_face_orientations_bfs(v, f)
-    # Old post-BFS fill_holes
+    # Old post-orient fill_holes (Phase 1 baseline)
     t_in = o3d.t.geometry.TriangleMesh(o3d.core.Device("CPU:0"))
     t_in.vertex.positions = o3d.core.Tensor(v)
     t_in.triangle.indices = o3d.core.Tensor(f.astype(np.int64))
+    t_in.orient_triangles()
     t_out = t_in.fill_holes(hole_size=0.015).clone()
     del t_in
     t_out.remove_unreferenced_vertices()
@@ -71,47 +69,9 @@ def run_before_fixes(v_raw, f_raw, target):
 
 
 def run_after_fixes(v_raw, f_raw, target):
-    """Run updated Open3D pipeline (repair_non_manifold_edges, 2-stage regularized QEM, pre-unify fill_holes, ref-normal BFS)."""
-    ref_scene = o3d.t.geometry.RaycastingScene()
-    ref_scene.add_triangles(
-        o3d.core.Tensor(v_raw.astype(np.float32)),
-        o3d.core.Tensor(f_raw.astype(np.uint32)),
-    )
-    cr0 = np.cross(v_raw[f_raw[:, 1]] - v_raw[f_raw[:, 0]], v_raw[f_raw[:, 2]] - v_raw[f_raw[:, 0]]).astype(np.float64)
-    ref_fn = cr0 / np.maximum(np.linalg.norm(cr0, axis=1, keepdims=True), 1e-12)
-
-    m = o3d.geometry.TriangleMesh(
-        o3d.utility.Vector3dVector(v_raw.astype(np.float64)),
-        o3d.utility.Vector3iVector(f_raw.astype(np.int32)),
-    )
-    _clean_legacy_mesh(m, dedup_verts=True, prune=False)
-    m = _fill_holes_legacy(m, hole_size=0.015)
-
-    if len(m.triangles) > target * 3:
-        m = m.simplify_quadric_decimation(int(target * 3), 1.0, 10.0, 1e-2, 1e-3)
-        _clean_legacy_mesh(m, dedup_verts=False)
-        m = _fill_holes_legacy(m, hole_size=0.015)
-        _clean_legacy_mesh(m, dedup_verts=False)
-    if len(m.triangles) > target:
-        m = m.simplify_quadric_decimation(int(target), 1.0, 10.0, 1e-2, 1e-3)
-        _clean_legacy_mesh(m, dedup_verts=False)
-    m = _fill_holes_legacy(m, hole_size=0.015)
-    _clean_legacy_mesh(m, dedup_verts=False)
-
-    v = np.ascontiguousarray(np.asarray(m.vertices), dtype=np.float32)
-    f = np.ascontiguousarray(np.asarray(m.triangles), dtype=np.int32)
-    f = _unify_face_orientations_bfs(v, f, ref_scene=ref_scene, ref_face_normals=ref_fn)
-
-    t_out = o3d.t.geometry.TriangleMesh(o3d.core.Device("CPU:0"))
-    t_out.vertex.positions = o3d.core.Tensor(v)
-    t_out.triangle.indices = o3d.core.Tensor(f.astype(np.int64))
-    t_out.remove_unreferenced_vertices()
-    t_out.compute_vertex_normals()
-    return (
-        t_out.vertex.positions.numpy().copy(),
-        t_out.triangle.indices.numpy().astype(np.int32).copy(),
-        t_out.vertex.normals.numpy().copy(),
-    )
+    """Run WS2d tensor pipeline via hy3d_bench_eval.run_open3d_stages."""
+    stages, _, _ = run_open3d_stages(v_raw, f_raw, target)
+    return stages["03_decimated"]
 
 
 def render_clay(v, f, vn, eye, res=384):
@@ -153,22 +113,119 @@ def render_clay(v, f, vn, eye, res=384):
     return img
 
 
+def select_25_meshes(ws2d_json_path: str):
+    """Select 25 meshes from 152-mesh WS2d results: 20 worst across categories + 5 best."""
+    with open(ws2d_json_path) as fp:
+        recs = [r for r in json.load(fp) if "error" not in r]
+    picked = []
+    seen = set()
+
+    def add_top(items, tag_fn):
+        for r in items:
+            sid = r["short_id"]
+            if sid not in seen:
+                seen.add(sid)
+                picked.append((sid, tag_fn(r)))
+
+    # 20 worst across key metrics (deduplicated)
+    add_top(sorted(recs, key=lambda r: r["stages"]["04_uv"].get("clay_ssim_vs_raw", 1.0))[:5],
+            lambda r: f"Worst Clay SSIM ({r['bucket']}: SSIM={r['stages']['04_uv']['clay_ssim_vs_raw']:.3f})")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"]["aspect_p99"])[:4],
+            lambda r: f"Worst ap99 ({r['bucket']}: ap99={r['stages']['03_decimated']['aspect_p99']:.1f})")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"].get("self_intersections", 0))[:3],
+            lambda r: f"Worst Self-Int ({r['bucket']}: SI={r['stages']['03_decimated']['self_intersections']:,})")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"]["flipped_winding_pct"])[:2],
+            lambda r: f"Worst Flipped ({r['bucket']}: flip={r['stages']['03_decimated']['flipped_winding_pct']:.1f}%)")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"].get("curv_normal_err_high_deg", 0.0))[:3],
+            lambda r: f"Worst Curv Normal ({r['bucket']}: {r['stages']['03_decimated']['curv_normal_err_high_deg']:.1f} deg)")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"].get("raw_to_s3_p999", 0.0))[:3],
+            lambda r: f"Worst Tail p99.9 ({r['bucket']}: {r['stages']['03_decimated']['raw_to_s3_p999']:.4f})")
+    add_top(sorted(recs, key=lambda r: -r["stages"]["03_decimated"]["edge_p99"])[:3],
+            lambda r: f"Worst Edge p99 ({r['bucket']}: {r['stages']['03_decimated']['edge_p99']:.4f})")
+    picked = picked[:20]
+
+    # Always ensure T.png O-Voxel is included
+    if "ovox_parity_cud" not in seen:
+        for r in recs:
+            if r["short_id"] == "ovox_parity_cud":
+                picked[-1] = ("ovox_parity_cud", f"T.png O-Voxel (SI={r['stages']['03_decimated']['self_intersections']:,}, ap99={r['stages']['03_decimated']['aspect_p99']:.1f})")
+                seen.add("ovox_parity_cud")
+                break
+
+    # 5 best across buckets (diverse high Clay SSIM + low ap99)
+    best_cands = sorted(
+        recs,
+        key=lambda r: (-r["stages"]["04_uv"].get("clay_ssim_vs_raw", 0.0), r["stages"]["03_decimated"]["aspect_p99"]),
+    )
+    best_buckets = set()
+    best_added = 0
+    for r in best_cands:
+        if r["short_id"] in seen or r["bucket"] in best_buckets:
+            continue
+        seen.add(r["short_id"])
+        best_buckets.add(r["bucket"])
+        picked.append((r["short_id"], f"Best ({r['bucket']}: SSIM={r['stages']['04_uv']['clay_ssim_vs_raw']:.4f}, ap99={r['stages']['03_decimated']['aspect_p99']:.1f})"))
+        best_added += 1
+        if best_added == 5:
+            break
+    for r in best_cands:
+        if best_added >= 5:
+            break
+        if r["short_id"] not in seen:
+            seen.add(r["short_id"])
+            picked.append((r["short_id"], f"Best ({r['bucket']}: SSIM={r['stages']['04_uv']['clay_ssim_vs_raw']:.4f}, ap99={r['stages']['03_decimated']['aspect_p99']:.1f})"))
+            best_added += 1
+    return picked
+
+
+def load_mesh_from_dir(short_id: str, mesh_dir: str = None):
+    """Load exported S3 mesh (.ply/.glb/.obj) with vertex normals from a directory."""
+    if not mesh_dir:
+        return None
+    for ext in (".ply", ".glb", ".obj"):
+        p = os.path.join(mesh_dir, f"{short_id}{ext}")
+        if os.path.exists(p):
+            if ext == ".glb":
+                import trimesh
+                sc = trimesh.load(p)
+                g = list(sc.geometry.values())[0]
+                return np.asarray(g.vertices, dtype=np.float32), np.asarray(g.faces, dtype=np.int32), np.asarray(g.vertex_normals, dtype=np.float32)
+            m = o3d.io.read_triangle_mesh(p)
+            v = np.asarray(m.vertices, dtype=np.float32)
+            f = np.asarray(m.triangles, dtype=np.int32)
+            vn = np.asarray(m.vertex_normals, dtype=np.float32) if m.has_vertex_normals() else compute_vertex_normals_np(v, f)
+            return v, f, vn
+    return None
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ws2d-json", default="/tmp/results_open3d_150_ws2d_sycl.json")
+    ap.add_argument("--cuda-dir", default="/tmp/o3d_cuda_25")
+    ap.add_argument("--cumesh-dir", default="/tmp/cumesh_25")
+    ap.add_argument("--print-ids", action="store_true")
+    ap.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "docs/hy3d_bench/visuals"))
+    args = ap.parse_args()
+
     with open(os.path.join(REPO_ROOT, "docs/hy3d_bench/benchmark_manifest_150.json")) as fp:
         manifest = {e["short_id"]: e for e in json.load(fp)}
 
-    out_dir = os.path.join(REPO_ROOT, "docs/hy3d_bench/visuals")
+    selected = select_25_meshes(args.ws2d_json) if os.path.exists(args.ws2d_json) else SELECTED
+    if args.print_ids:
+        print(json.dumps([sid for sid, _ in selected]))
+        return
+    out_dir = args.out_dir
     os.makedirs(out_dir, exist_ok=True)
 
-    res = 384
+    res = 288
     header_h = 46
     row_imgs = []
 
-    for short_id, desc in SELECTED:
+    for short_id, desc in selected:
         entry = manifest[short_id]
         print(f"Rendering {short_id} ({entry['bucket']}) ...", flush=True)
         v_raw, f_raw, _ = load_entry_mesh(entry)
-        # Orient O-Voxel Y/Z to match HY3D-Bench upright view
         if entry["kind"] == "ovoxel_pt":
             v_disp = v_raw.copy()
             v_disp[:, 1], v_disp[:, 2] = v_raw[:, 2].copy(), -v_raw[:, 1].copy()
@@ -179,43 +236,53 @@ def main():
         vn_raw = compute_vertex_normals_np(v_raw_use, f_raw)
         v_bef, f_bef, vn_bef = run_before_fixes(v_raw_use, f_raw, entry["decimation_target"])
         v_aft, f_aft, vn_aft = run_after_fixes(v_raw_use, f_raw, entry["decimation_target"])
-
-        m_raw = compute_mesh_metrics(v_raw_use, f_raw, vn_raw)
-        m_bef = compute_mesh_metrics(v_bef, f_bef, vn_bef)
-        m_aft = compute_mesh_metrics(v_aft, f_aft, vn_aft)
+        cuda_tuple = load_mesh_from_dir(short_id, args.cuda_dir)
+        cu_tuple = load_mesh_from_dir(short_id, args.cumesh_dir)
+        if cu_tuple is None and short_id == "ovox_parity_cud" and os.path.exists("/tmp/parity_cuda/A_cuda_cuda.glb"):
+            cu_tuple = load_mesh_from_dir("A_cuda_cuda", "/tmp/parity_cuda")
 
         eye = [1.05, 0.42, 1.25]
-        img_raw = render_clay(v_raw_use, f_raw, vn_raw, eye, res=res)
-        img_bef = render_clay(v_bef, f_bef, vn_bef, eye, res=res)
-        img_aft = render_clay(v_aft, f_aft, vn_aft, eye, res=res)
+        m_bef = compute_mesh_metrics(v_bef, f_bef, vn_bef)
+        m_aft = compute_mesh_metrics(v_aft, f_aft, vn_aft)
+        panels = [
+            (f"Original 00_raw | F={len(f_raw):,}", render_clay(v_raw_use, f_raw, vn_raw, eye, res=res)),
+            (f"Phase-1 | ep99={m_bef['edge_p99']:.3f} ap99={m_bef['aspect_p99']:.1f}", render_clay(v_bef, f_bef, vn_bef, eye, res=res)),
+            (f"WS2d SYCL | ep99={m_aft['edge_p99']:.3f} ap99={m_aft['aspect_p99']:.1f}", render_clay(v_aft, f_aft, vn_aft, eye, res=res)),
+        ]
+        if cuda_tuple is not None:
+            v_c, f_c, vn_c = cuda_tuple
+            m_c = compute_mesh_metrics(v_c, f_c, vn_c)
+            panels.append((f"WS2d CUDA | ep99={m_c['edge_p99']:.3f} ap99={m_c['aspect_p99']:.1f}", render_clay(v_c, f_c, vn_c, eye, res=res)))
+        else:
+            panels.append(("WS2d CUDA (missing)", np.full((res, res, 3), 28, dtype=np.uint8)))
+        if cu_tuple is not None:
+            v_cu, f_cu, vn_cu = cu_tuple
+            m_cu = compute_mesh_metrics(v_cu, f_cu, vn_cu)
+            panels.append((f"CuMesh | ep99={m_cu['edge_p99']:.3f} ap99={m_cu['aspect_p99']:.1f}", render_clay(v_cu, f_cu, vn_cu, eye, res=res)))
+        else:
+            panels.append(("CuMesh (missing)", np.full((res, res, 3), 28, dtype=np.uint8)))
 
-        strip = Image.new("RGB", (3 * res, header_h + res), (20, 20, 24))
+        n_cols = 5
+        strip = Image.new("RGB", (n_cols * res, header_h + res), (20, 20, 24))
         draw = ImageDraw.Draw(strip)
         draw.text((10, 4), f"{short_id} — {desc}", fill=(255, 220, 120))
-        labels = [
-            f"Original 00_raw | F={m_raw['faces']:,}",
-            f"Before Fixes | ep99={m_bef['edge_p99']:.3f} ap99={m_bef['aspect_p99']:.1f} flip={m_bef['flipped_winding_pct']:.1f}%",
-            f"After Fixes  | ep99={m_aft['edge_p99']:.3f} ap99={m_aft['aspect_p99']:.1f} flip={m_aft['flipped_winding_pct']:.1f}%",
-        ]
-        for ci, (lbl, im_np) in enumerate(zip(labels, [img_raw, img_bef, img_aft])):
-            draw.text((ci * res + 10, 24), lbl, fill=(230, 230, 230))
+        for ci, (lbl, im_np) in enumerate(panels):
+            draw.text((ci * res + 6, 24), lbl, fill=(230, 230, 230))
             strip.paste(Image.fromarray(im_np), (ci * res, header_h))
 
         strip_path = os.path.join(out_dir, f"clay_{short_id}.png")
         strip.save(strip_path)
         row_imgs.append(strip)
-        print(f"  saved {strip_path}", flush=True)
 
-    # Combine all 6 rows into one master sheet
     total_h = sum(im.height for im in row_imgs)
-    master = Image.new("RGB", (3 * res, total_h), (20, 20, 24))
+    master = Image.new("RGB", (5 * res, total_h), (20, 20, 24))
     y = 0
     for im in row_imgs:
         master.paste(im, (0, y))
         y += im.height
     master_path = os.path.join(out_dir, "clay_comparison_sheet.png")
     master.save(master_path)
-    print(f"Saved master sheet: {master_path} ({master.size})")
+    print(f"Saved master sheet ({len(row_imgs)} meshes): {master_path} ({master.size})")
 
 
 if __name__ == "__main__":
