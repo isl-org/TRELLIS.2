@@ -1,0 +1,470 @@
+[
+  {
+    "id": "ffa9e4cc8ab6ac2466d89947d9a98c103ecdbd821a04e8e57bc2944f0cfd42f9",
+    "short_id": "ffa9e4cc8ab6",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa9e4cc8ab6ac2466d89947d9a98c103ecdbd821a04e8e57bc2944f0cfd42f9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 889990,
+      "verts": 444277,
+      "nonman_edges": 692,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 90.066,
+      "sharp_ratio": 0.0088,
+      "face_density": 311734.8
+    }
+  },
+  {
+    "id": "ffac50a472b340c383b97b8c7995834c",
+    "short_id": "ffac50a472b3",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffac50a472b340c383b97b8c7995834c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1271842,
+      "verts": 635265,
+      "nonman_edges": 644,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 81.763,
+      "sharp_ratio": 0.0075,
+      "face_density": 435127.3
+    }
+  },
+  {
+    "id": "ffc34c321c9a655a4a7513f7463fa3692ba52aec5cc01e099f7bf718344e5ac7",
+    "short_id": "ffc34c321c9a",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc34c321c9a655a4a7513f7463fa3692ba52aec5cc01e099f7bf718344e5ac7.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 773216,
+      "verts": 386154,
+      "nonman_edges": 431,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 82.393,
+      "sharp_ratio": 0.0123,
+      "face_density": 353204.7
+    }
+  },
+  {
+    "id": "ffc5a447752fe31cb45c9ac7072698933556a2026fa8cd11dbd40a50e76936fd",
+    "short_id": "ffc5a447752f",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc5a447752fe31cb45c9ac7072698933556a2026fa8cd11dbd40a50e76936fd.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 865048,
+      "verts": 432078,
+      "nonman_edges": 420,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 82.141,
+      "sharp_ratio": 0.0066,
+      "face_density": 395387.3
+    }
+  },
+  {
+    "id": "ffd3c60d050b63362eabd084971336f642aba2ae216c439a944ce2e6b8d76f16",
+    "short_id": "ffd3c60d050b",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd3c60d050b63362eabd084971336f642aba2ae216c439a944ce2e6b8d76f16.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1107932,
+      "verts": 553959,
+      "nonman_edges": 6,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 124.892,
+      "sharp_ratio": 0.0081,
+      "face_density": 142482.0
+    }
+  },
+  {
+    "id": "ffa4289d500fe67e2c87df51b713ed2d6e0216e477e8db61cc4f62982a798a75",
+    "short_id": "ffa4289d500f",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa4289d500fe67e2c87df51b713ed2d6e0216e477e8db61cc4f62982a798a75.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 473778,
+      "verts": 236587,
+      "nonman_edges": 138,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 21.156,
+      "sharp_ratio": 0.0288,
+      "face_density": 546879.6
+    }
+  },
+  {
+    "id": "ffbb21ce85a84bf29b4fbaef6d7ab162",
+    "short_id": "ffbb21ce85a8",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffbb21ce85a84bf29b4fbaef6d7ab162.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 456906,
+      "verts": 227923,
+      "nonman_edges": 143,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 38.382,
+      "sharp_ratio": 0.0363,
+      "face_density": 715671.3
+    }
+  },
+  {
+    "id": "ffc511a0429476260a75d91eaf200215",
+    "short_id": "ffc511a04294",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc511a0429476260a75d91eaf200215.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 740142,
+      "verts": 369044,
+      "nonman_edges": 334,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 25.111,
+      "sharp_ratio": 0.0314,
+      "face_density": 710991.0
+    }
+  },
+  {
+    "id": "ffcab04ebf7e5fc4d148788611f88d93dcbb4344434964586470878c1f400c76",
+    "short_id": "ffcab04ebf7e",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcab04ebf7e5fc4d148788611f88d93dcbb4344434964586470878c1f400c76.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 513970,
+      "verts": 256868,
+      "nonman_edges": 107,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.863,
+      "sharp_ratio": 0.0309,
+      "face_density": 346502.3
+    }
+  },
+  {
+    "id": "ffcfb0d1dbcce8cc0d64b2c453a3c1cb",
+    "short_id": "ffcfb0d1dbcc",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcfb0d1dbcce8cc0d64b2c453a3c1cb.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1092252,
+      "verts": 544647,
+      "nonman_edges": 237,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 53.563,
+      "sharp_ratio": 0.0419,
+      "face_density": 388688.6
+    }
+  },
+  {
+    "id": "ff41904a88e6d268340119998fa90b07a7042ee7e1fb3d3c8b38b8a99d00b970",
+    "short_id": "ff41904a88e6",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff41904a88e6d268340119998fa90b07a7042ee7e1fb3d3c8b38b8a99d00b970.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 486272,
+      "verts": 243007,
+      "nonman_edges": 61,
+      "boundary_edges": 0,
+      "components": 6,
+      "thinness": 20.366,
+      "sharp_ratio": 0.0027,
+      "face_density": 265311.0
+    }
+  },
+  {
+    "id": "ff9fe04f10d702bc9a92726b7180d9a5c5c59eda0f53821406fc8e9b798d5000",
+    "short_id": "ff9fe04f10d7",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9fe04f10d702bc9a92726b7180d9a5c5c59eda0f53821406fc8e9b798d5000.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 436884,
+      "verts": 218059,
+      "nonman_edges": 274,
+      "boundary_edges": 0,
+      "components": 22,
+      "thinness": 26.744,
+      "sharp_ratio": 0.0113,
+      "face_density": 772899.5
+    }
+  },
+  {
+    "id": "ffb0cd217f8e4a5689b12b76f5896300",
+    "short_id": "ffb0cd217f8e",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb0cd217f8e4a5689b12b76f5896300.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 455914,
+      "verts": 227970,
+      "nonman_edges": 1,
+      "boundary_edges": 0,
+      "components": 7,
+      "thinness": 13.078,
+      "sharp_ratio": 0.0128,
+      "face_density": 538703.6
+    }
+  },
+  {
+    "id": "ffb5054c8aba4ac9a071c0e54ea789e9",
+    "short_id": "ffb5054c8aba",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb5054c8aba4ac9a071c0e54ea789e9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 776214,
+      "verts": 387310,
+      "nonman_edges": 361,
+      "boundary_edges": 0,
+      "components": 44,
+      "thinness": 28.523,
+      "sharp_ratio": 0.0573,
+      "face_density": 760772.0
+    }
+  },
+  {
+    "id": "ffcfbc6d0a3c479a97b928c47f4b861a",
+    "short_id": "ffcfbc6d0a3c",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcfbc6d0a3c479a97b928c47f4b861a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 623604,
+      "verts": 311401,
+      "nonman_edges": 413,
+      "boundary_edges": 0,
+      "components": 12,
+      "thinness": 12.449,
+      "sharp_ratio": 0.0085,
+      "face_density": 589021.5
+    }
+  },
+  {
+    "id": "ff4dcc1e99b17935e2b7c4cafa4857784845369de77f678bc26f38a8e40ed8dc",
+    "short_id": "ff4dcc1e99b1",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff4dcc1e99b17935e2b7c4cafa4857784845369de77f678bc26f38a8e40ed8dc.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 390574,
+      "verts": 194921,
+      "nonman_edges": 360,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.019,
+      "sharp_ratio": 0.0057,
+      "face_density": 744582.8
+    }
+  },
+  {
+    "id": "ff9fd25bde73def7e0bfb41be80b6d66faca1997c8c30fe670b0db434860ad18",
+    "short_id": "ff9fd25bde73",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9fd25bde73def7e0bfb41be80b6d66faca1997c8c30fe670b0db434860ad18.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 114768,
+      "verts": 57326,
+      "nonman_edges": 50,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 14.534,
+      "sharp_ratio": 0.0159,
+      "face_density": 738746.4
+    }
+  },
+  {
+    "id": "ffa2638f053cce93ecfc75d685d5dc0f5a3288809fcff3d398b9bc54b3066e80",
+    "short_id": "ffa2638f053c",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa2638f053cce93ecfc75d685d5dc0f5a3288809fcff3d398b9bc54b3066e80.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1368502,
+      "verts": 683345,
+      "nonman_edges": 726,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 43.973,
+      "sharp_ratio": 0.0108,
+      "face_density": 755227.7
+    }
+  },
+  {
+    "id": "ffa73db8e77ba9a66b88d20ff9899da6",
+    "short_id": "ffa73db8e77b",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa73db8e77ba9a66b88d20ff9899da6.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 402960,
+      "verts": 201195,
+      "nonman_edges": 279,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.564,
+      "sharp_ratio": 0.0043,
+      "face_density": 728582.9
+    }
+  },
+  {
+    "id": "ffac54be88afad9788a7ec222f123ce02171b35f44690b4e8c19ef45bb877c17",
+    "short_id": "ffac54be88af",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffac54be88afad9788a7ec222f123ce02171b35f44690b4e8c19ef45bb877c17.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 372400,
+      "verts": 186018,
+      "nonman_edges": 176,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 19.158,
+      "sharp_ratio": 0.0138,
+      "face_density": 757207.0
+    }
+  },
+  {
+    "id": "ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1",
+    "short_id": "ff3bce683a70",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1269514,
+      "verts": 632082,
+      "nonman_edges": 2627,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.147,
+      "sharp_ratio": 0.0148,
+      "face_density": 327170.3
+    }
+  },
+  {
+    "id": "ffaa1776d896446d8a59399d4b04cd81",
+    "short_id": "ffaa1776d896",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffaa1776d896446d8a59399d4b04cd81.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1248320,
+      "verts": 622033,
+      "nonman_edges": 2077,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.132,
+      "sharp_ratio": 0.015,
+      "face_density": 395542.7
+    }
+  },
+  {
+    "id": "ffad000cf198664c99d664b406e091f3c33861a344ee9cb9c796dd4fb48faf7d",
+    "short_id": "ffad000cf198",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffad000cf198664c99d664b406e091f3c33861a344ee9cb9c796dd4fb48faf7d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1049606,
+      "verts": 520947,
+      "nonman_edges": 3790,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 4.862,
+      "sharp_ratio": 0.0212,
+      "face_density": 335114.5
+    }
+  },
+  {
+    "id": "ffb7adc2844c4b284b2833a9730976c6b4683dc16cdac1404ffe80d976456676",
+    "short_id": "ffb7adc2844c",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb7adc2844c4b284b2833a9730976c6b4683dc16cdac1404ffe80d976456676.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1050586,
+      "verts": 521619,
+      "nonman_edges": 3586,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 4.862,
+      "sharp_ratio": 0.0192,
+      "face_density": 385931.2
+    }
+  },
+  {
+    "id": "ffc7680ff91aeac8f3bb2f1b6e48e1935e1e7fa07f13aa6a52ae6789f04ed374",
+    "short_id": "ffc7680ff91a",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc7680ff91aeac8f3bb2f1b6e48e1935e1e7fa07f13aa6a52ae6789f04ed374.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 986308,
+      "verts": 491447,
+      "nonman_edges": 1680,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.991,
+      "sharp_ratio": 0.0116,
+      "face_density": 262563.6
+    }
+  },
+  {
+    "id": "trellis2_parity_cuda_raw_mesh",
+    "short_id": "ovox_parity_cud",
+    "bucket": "06_trellis2_ovoxel",
+    "kind": "ovoxel_pt",
+    "path": "/tmp/parity_cuda/raw_mesh.pt",
+    "decimation_target": 300000,
+    "scan_meta": {}
+  },
+  {
+    "id": "trellis2_parity_xpu_raw_mesh",
+    "short_id": "ovox_parity_xpu",
+    "bucket": "06_trellis2_ovoxel",
+    "kind": "ovoxel_pt",
+    "path": "/tmp/parity_xpu/raw_mesh.pt",
+    "decimation_target": 300000,
+    "scan_meta": {}
+  }
+]

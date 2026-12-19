@@ -1,0 +1,2720 @@
+[
+  {
+    "id": "ff776f64bba384028a02729817babaf3b3c7a5aa50894c09da392213505d53c2",
+    "short_id": "ff776f64bba3",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff776f64bba384028a02729817babaf3b3c7a5aa50894c09da392213505d53c2.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 796294,
+      "verts": 397151,
+      "nonman_edges": 556,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 56.389,
+      "sharp_ratio": 0.0098,
+      "face_density": 490763.2
+    }
+  },
+  {
+    "id": "ffa27887e21bc90e41c37f96c1b94a2fff38e330826231c470b8bf180305a0b4",
+    "short_id": "ffa27887e21b",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa27887e21bc90e41c37f96c1b94a2fff38e330826231c470b8bf180305a0b4.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 487424,
+      "verts": 243527,
+      "nonman_edges": 186,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 72.024,
+      "sharp_ratio": 0.006,
+      "face_density": 335970.4
+    }
+  },
+  {
+    "id": "ffa74ced662c414aafb8ceba9718c510",
+    "short_id": "ffa74ced662c",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa74ced662c414aafb8ceba9718c510.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1284044,
+      "verts": 641485,
+      "nonman_edges": 58,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 46.748,
+      "sharp_ratio": 0.0103,
+      "face_density": 314088.1
+    }
+  },
+  {
+    "id": "ffa9e4cc8ab6ac2466d89947d9a98c103ecdbd821a04e8e57bc2944f0cfd42f9",
+    "short_id": "ffa9e4cc8ab6",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa9e4cc8ab6ac2466d89947d9a98c103ecdbd821a04e8e57bc2944f0cfd42f9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 889990,
+      "verts": 444277,
+      "nonman_edges": 692,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 90.066,
+      "sharp_ratio": 0.0088,
+      "face_density": 311734.8
+    }
+  },
+  {
+    "id": "ffac50a472b340c383b97b8c7995834c",
+    "short_id": "ffac50a472b3",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffac50a472b340c383b97b8c7995834c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1271842,
+      "verts": 635265,
+      "nonman_edges": 644,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 81.763,
+      "sharp_ratio": 0.0075,
+      "face_density": 435127.3
+    }
+  },
+  {
+    "id": "ffb8a2c42d9f079dd9b00f1e7a70e5d4",
+    "short_id": "ffb8a2c42d9f",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb8a2c42d9f079dd9b00f1e7a70e5d4.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1097632,
+      "verts": 547492,
+      "nonman_edges": 71,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 54.63,
+      "sharp_ratio": 0.024,
+      "face_density": 270080.8
+    }
+  },
+  {
+    "id": "ffbd6075dc2eadb3edd102ebac105a606416b537ba8f5e32b50ee90786cde09d",
+    "short_id": "ffbd6075dc2e",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffbd6075dc2eadb3edd102ebac105a606416b537ba8f5e32b50ee90786cde09d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 324952,
+      "verts": 162385,
+      "nonman_edges": 90,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 45.709,
+      "sharp_ratio": 0.0097,
+      "face_density": 615449.6
+    }
+  },
+  {
+    "id": "ffc0de53f7bb463885190438c1325557",
+    "short_id": "ffc0de53f7bb",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc0de53f7bb463885190438c1325557.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1071290,
+      "verts": 535571,
+      "nonman_edges": 45,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 38.217,
+      "sharp_ratio": 0.0161,
+      "face_density": 244753.7
+    }
+  },
+  {
+    "id": "ffc34c321c9a655a4a7513f7463fa3692ba52aec5cc01e099f7bf718344e5ac7",
+    "short_id": "ffc34c321c9a",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc34c321c9a655a4a7513f7463fa3692ba52aec5cc01e099f7bf718344e5ac7.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 773216,
+      "verts": 386154,
+      "nonman_edges": 431,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 82.393,
+      "sharp_ratio": 0.0123,
+      "face_density": 353204.7
+    }
+  },
+  {
+    "id": "ffc355b04f2825624c32af0a255c9482a5c77f50cb224686c5b9f39692c65c63",
+    "short_id": "ffc355b04f28",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc355b04f2825624c32af0a255c9482a5c77f50cb224686c5b9f39692c65c63.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1175630,
+      "verts": 586972,
+      "nonman_edges": 799,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 70.663,
+      "sharp_ratio": 0.0156,
+      "face_density": 351929.2
+    }
+  },
+  {
+    "id": "ffc3875f23324526a7b3117dee881c34",
+    "short_id": "ffc3875f2332",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc3875f23324526a7b3117dee881c34.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 681520,
+      "verts": 340741,
+      "nonman_edges": 10,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 48.196,
+      "sharp_ratio": 0.0169,
+      "face_density": 171699.5
+    }
+  },
+  {
+    "id": "ffc5a447752fe31cb45c9ac7072698933556a2026fa8cd11dbd40a50e76936fd",
+    "short_id": "ffc5a447752f",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc5a447752fe31cb45c9ac7072698933556a2026fa8cd11dbd40a50e76936fd.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 865048,
+      "verts": 432078,
+      "nonman_edges": 420,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 82.141,
+      "sharp_ratio": 0.0066,
+      "face_density": 395387.3
+    }
+  },
+  {
+    "id": "ffc867ac0da949d380a50ae31dc23b8d",
+    "short_id": "ffc867ac0da9",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc867ac0da949d380a50ae31dc23b8d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1160812,
+      "verts": 579510,
+      "nonman_edges": 126,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 62.944,
+      "sharp_ratio": 0.0222,
+      "face_density": 318429.7
+    }
+  },
+  {
+    "id": "ffc907eef38f200484e990b3757794bf459935768f6e404acb0ee84bf399e03e",
+    "short_id": "ffc907eef38f",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc907eef38f200484e990b3757794bf459935768f6e404acb0ee84bf399e03e.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 817106,
+      "verts": 408495,
+      "nonman_edges": 58,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 44.31,
+      "sharp_ratio": 0.0186,
+      "face_density": 218288.0
+    }
+  },
+  {
+    "id": "ffcd7806d99b466ba74b0c8c109e0d98",
+    "short_id": "ffcd7806d99b",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcd7806d99b466ba74b0c8c109e0d98.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1669160,
+      "verts": 832272,
+      "nonman_edges": 562,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 57.994,
+      "sharp_ratio": 0.0117,
+      "face_density": 679266.6
+    }
+  },
+  {
+    "id": "ffce38329506148dca0cc3c7338078383ceb102dfa99c7ffc8a982b7f70def74",
+    "short_id": "ffce38329506",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffce38329506148dca0cc3c7338078383ceb102dfa99c7ffc8a982b7f70def74.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 509296,
+      "verts": 254446,
+      "nonman_edges": 188,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 44.054,
+      "sharp_ratio": 0.0116,
+      "face_density": 466133.5
+    }
+  },
+  {
+    "id": "ffd01e24ee0247a0a816d05c21a95e85",
+    "short_id": "ffd01e24ee02",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd01e24ee0247a0a816d05c21a95e85.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1666640,
+      "verts": 832648,
+      "nonman_edges": 195,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 54.009,
+      "sharp_ratio": 0.022,
+      "face_density": 260897.4
+    }
+  },
+  {
+    "id": "ffd3c60d050b63362eabd084971336f642aba2ae216c439a944ce2e6b8d76f16",
+    "short_id": "ffd3c60d050b",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd3c60d050b63362eabd084971336f642aba2ae216c439a944ce2e6b8d76f16.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1107932,
+      "verts": 553959,
+      "nonman_edges": 6,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 124.892,
+      "sharp_ratio": 0.0081,
+      "face_density": 142482.0
+    }
+  },
+  {
+    "id": "ffd9ca805e624730aae1fcae790f9769",
+    "short_id": "ffd9ca805e62",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd9ca805e624730aae1fcae790f9769.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1188530,
+      "verts": 593844,
+      "nonman_edges": 412,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 72.723,
+      "sharp_ratio": 0.0051,
+      "face_density": 530399.3
+    }
+  },
+  {
+    "id": "ffddccb77a71f67cebb97b6ede9ebf76ed1240aa1238c392e0bd405e999f0afb",
+    "short_id": "ffddccb77a71",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffddccb77a71f67cebb97b6ede9ebf76ed1240aa1238c392e0bd405e999f0afb.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 487150,
+      "verts": 243203,
+      "nonman_edges": 371,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 65.469,
+      "sharp_ratio": 0.0118,
+      "face_density": 447898.6
+    }
+  },
+  {
+    "id": "ffde29cb64584cf1a939ac2b58d0a931",
+    "short_id": "ffde29cb6458",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffde29cb64584cf1a939ac2b58d0a931.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1584352,
+      "verts": 791314,
+      "nonman_edges": 825,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 91.809,
+      "sharp_ratio": 0.0062,
+      "face_density": 510270.9
+    }
+  },
+  {
+    "id": "ffe35d7e9e1840cfa3b170e3ac4a95f2",
+    "short_id": "ffe35d7e9e18",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe35d7e9e1840cfa3b170e3ac4a95f2.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 524042,
+      "verts": 261881,
+      "nonman_edges": 138,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 82.996,
+      "sharp_ratio": 0.0115,
+      "face_density": 226174.5
+    }
+  },
+  {
+    "id": "ffe55de4381b04069c22fc655e40d7b8",
+    "short_id": "ffe55de4381b",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe55de4381b04069c22fc655e40d7b8.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2175576,
+      "verts": 1087625,
+      "nonman_edges": 113,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 66.484,
+      "sharp_ratio": 0.0142,
+      "face_density": 428826.7
+    }
+  },
+  {
+    "id": "ffe7656ef552b1f84edfbc3190f4e2dd",
+    "short_id": "ffe7656ef552",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe7656ef552b1f84edfbc3190f4e2dd.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2454124,
+      "verts": 1226414,
+      "nonman_edges": 165,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 101.264,
+      "sharp_ratio": 0.0147,
+      "face_density": 248483.5
+    }
+  },
+  {
+    "id": "ffed8dc11d7848c1b2ab351bac3c6480",
+    "short_id": "ffed8dc11d78",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffed8dc11d7848c1b2ab351bac3c6480.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 958544,
+      "verts": 478839,
+      "nonman_edges": 94,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 44.665,
+      "sharp_ratio": 0.0229,
+      "face_density": 273084.1
+    }
+  },
+  {
+    "id": "fff42329919c3c270f54351649d8097b6132f687013d2876a1661d531576707e",
+    "short_id": "fff42329919c",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff42329919c3c270f54351649d8097b6132f687013d2876a1661d531576707e.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 706340,
+      "verts": 353163,
+      "nonman_edges": 9,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 98.932,
+      "sharp_ratio": 0.017,
+      "face_density": 180728.3
+    }
+  },
+  {
+    "id": "fffd892fc1834c0c9dbd49e9d566798c",
+    "short_id": "fffd892fc183",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffd892fc1834c0c9dbd49e9d566798c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1900198,
+      "verts": 948711,
+      "nonman_edges": 413,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 60.948,
+      "sharp_ratio": 0.025,
+      "face_density": 283422.7
+    }
+  },
+  {
+    "id": "fffe57f9be000a6453994030e8e7ac84d38fe2d3570b18879012e68972f2cc24",
+    "short_id": "fffe57f9be00",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffe57f9be000a6453994030e8e7ac84d38fe2d3570b18879012e68972f2cc24.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1922038,
+      "verts": 960870,
+      "nonman_edges": 42,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 124.641,
+      "sharp_ratio": 0.0168,
+      "face_density": 189613.3
+    }
+  },
+  {
+    "id": "ffff7ac30669e02713e7d9acdde9db7f",
+    "short_id": "ffff7ac30669",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffff7ac30669e02713e7d9acdde9db7f.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 710918,
+      "verts": 355130,
+      "nonman_edges": 195,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 38.177,
+      "sharp_ratio": 0.0217,
+      "face_density": 259916.1
+    }
+  },
+  {
+    "id": "ffff9d64f1985a0e28b781a5073e2ba80b74fa7cf87e1764a09c838e23a69655",
+    "short_id": "ffff9d64f198",
+    "bucket": "01_thin_shells",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffff9d64f1985a0e28b781a5073e2ba80b74fa7cf87e1764a09c838e23a69655.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1143058,
+      "verts": 570794,
+      "nonman_edges": 723,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 93.703,
+      "sharp_ratio": 0.006,
+      "face_density": 353909.5
+    }
+  },
+  {
+    "id": "ff9f71bcc0c8400859d2e19c56cc99a0b7516d8dd3170f8ed67a7903e270bcae",
+    "short_id": "ff9f71bcc0c8",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9f71bcc0c8400859d2e19c56cc99a0b7516d8dd3170f8ed67a7903e270bcae.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 410972,
+      "verts": 205399,
+      "nonman_edges": 70,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 30.404,
+      "sharp_ratio": 0.027,
+      "face_density": 234463.6
+    }
+  },
+  {
+    "id": "ffa4289d500fe67e2c87df51b713ed2d6e0216e477e8db61cc4f62982a798a75",
+    "short_id": "ffa4289d500f",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa4289d500fe67e2c87df51b713ed2d6e0216e477e8db61cc4f62982a798a75.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 473778,
+      "verts": 236587,
+      "nonman_edges": 138,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 21.156,
+      "sharp_ratio": 0.0288,
+      "face_density": 546879.6
+    }
+  },
+  {
+    "id": "ffa440fd1436d1c4313298c1d05b5226",
+    "short_id": "ffa440fd1436",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa440fd1436d1c4313298c1d05b5226.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 386356,
+      "verts": 192624,
+      "nonman_edges": 243,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 29.885,
+      "sharp_ratio": 0.0271,
+      "face_density": 715857.3
+    }
+  },
+  {
+    "id": "ffaa6688239a48e79ed360240ba3b3d9",
+    "short_id": "ffaa6688239a",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffaa6688239a48e79ed360240ba3b3d9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 858880,
+      "verts": 428012,
+      "nonman_edges": 236,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 69.126,
+      "sharp_ratio": 0.0272,
+      "face_density": 438658.9
+    }
+  },
+  {
+    "id": "ffbb21ce85a84bf29b4fbaef6d7ab162",
+    "short_id": "ffbb21ce85a8",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffbb21ce85a84bf29b4fbaef6d7ab162.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 456906,
+      "verts": 227923,
+      "nonman_edges": 143,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 38.382,
+      "sharp_ratio": 0.0363,
+      "face_density": 715671.3
+    }
+  },
+  {
+    "id": "ffbe960d0bfdb0941139a53d727adcc8726e1cad64bc5db01fd7db19f0ad98d0",
+    "short_id": "ffbe960d0bfd",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffbe960d0bfdb0941139a53d727adcc8726e1cad64bc5db01fd7db19f0ad98d0.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 472444,
+      "verts": 236108,
+      "nonman_edges": 110,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.552,
+      "sharp_ratio": 0.0264,
+      "face_density": 329163.4
+    }
+  },
+  {
+    "id": "ffc511a0429476260a75d91eaf200215",
+    "short_id": "ffc511a04294",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc511a0429476260a75d91eaf200215.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 740142,
+      "verts": 369044,
+      "nonman_edges": 334,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 25.111,
+      "sharp_ratio": 0.0314,
+      "face_density": 710991.0
+    }
+  },
+  {
+    "id": "ffc8ef8b685fe40f8a8c951bd22891d2",
+    "short_id": "ffc8ef8b685f",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffc8ef8b685fe40f8a8c951bd22891d2.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 714998,
+      "verts": 356997,
+      "nonman_edges": 240,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 25.712,
+      "sharp_ratio": 0.0339,
+      "face_density": 568552.0
+    }
+  },
+  {
+    "id": "ffca34190b2a9ad08b5d6c4e78b9401b3d5c8f955eeb8ae0c53583c1ac576a8c",
+    "short_id": "ffca34190b2a",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffca34190b2a9ad08b5d6c4e78b9401b3d5c8f955eeb8ae0c53583c1ac576a8c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 754366,
+      "verts": 376707,
+      "nonman_edges": 322,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 17.833,
+      "sharp_ratio": 0.0269,
+      "face_density": 465979.7
+    }
+  },
+  {
+    "id": "ffcab04ebf7e5fc4d148788611f88d93dcbb4344434964586470878c1f400c76",
+    "short_id": "ffcab04ebf7e",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcab04ebf7e5fc4d148788611f88d93dcbb4344434964586470878c1f400c76.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 513970,
+      "verts": 256868,
+      "nonman_edges": 107,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.863,
+      "sharp_ratio": 0.0309,
+      "face_density": 346502.3
+    }
+  },
+  {
+    "id": "ffcfb0d1dbcce8cc0d64b2c453a3c1cb",
+    "short_id": "ffcfb0d1dbcc",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcfb0d1dbcce8cc0d64b2c453a3c1cb.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1092252,
+      "verts": 544647,
+      "nonman_edges": 237,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 53.563,
+      "sharp_ratio": 0.0419,
+      "face_density": 388688.6
+    }
+  },
+  {
+    "id": "ffd5d70b20dcc592946bc353fa66ee7199fa8d25347cf47583eb7f126ef48eb3",
+    "short_id": "ffd5d70b20dc",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd5d70b20dcc592946bc353fa66ee7199fa8d25347cf47583eb7f126ef48eb3.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 469838,
+      "verts": 234915,
+      "nonman_edges": 6,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 36.818,
+      "sharp_ratio": 0.0404,
+      "face_density": 252938.6
+    }
+  },
+  {
+    "id": "ffd7ae90724fe59d54f802ab805f0c0e6b9db49fb33872e95a6d903485cdd60c",
+    "short_id": "ffd7ae90724f",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd7ae90724fe59d54f802ab805f0c0e6b9db49fb33872e95a6d903485cdd60c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 568720,
+      "verts": 284005,
+      "nonman_edges": 225,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 59.0,
+      "sharp_ratio": 0.0371,
+      "face_density": 731444.1
+    }
+  },
+  {
+    "id": "ffdaa8c87fc44e35acdebd365c5a4d03",
+    "short_id": "ffdaa8c87fc4",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffdaa8c87fc44e35acdebd365c5a4d03.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2013556,
+      "verts": 1004287,
+      "nonman_edges": 188,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 48.46,
+      "sharp_ratio": 0.0717,
+      "face_density": 407754.9
+    }
+  },
+  {
+    "id": "ffdc124fc3d339fe273f7273a448a5e6",
+    "short_id": "ffdc124fc3d3",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffdc124fc3d339fe273f7273a448a5e6.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1225142,
+      "verts": 611268,
+      "nonman_edges": 645,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 12.607,
+      "sharp_ratio": 0.0579,
+      "face_density": 642736.3
+    }
+  },
+  {
+    "id": "ffddb1fd50db435f9f16854743903c0d",
+    "short_id": "ffddb1fd50db",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffddb1fd50db435f9f16854743903c0d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1375822,
+      "verts": 685977,
+      "nonman_edges": 467,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 65.903,
+      "sharp_ratio": 0.0306,
+      "face_density": 357639.4
+    }
+  },
+  {
+    "id": "ffe0aa8a979be39044c45b5bf665a6ace3a0405e569c836d1d05a4192be0b617",
+    "short_id": "ffe0aa8a979b",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe0aa8a979be39044c45b5bf665a6ace3a0405e569c836d1d05a4192be0b617.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 680480,
+      "verts": 339677,
+      "nonman_edges": 326,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 15.799,
+      "sharp_ratio": 0.0329,
+      "face_density": 617913.9
+    }
+  },
+  {
+    "id": "ffe2e00bfd61bc9ee8a03311eaa05674c3c7d3d46ee18a44518f9d24b156c7d8",
+    "short_id": "ffe2e00bfd61",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe2e00bfd61bc9ee8a03311eaa05674c3c7d3d46ee18a44518f9d24b156c7d8.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 511868,
+      "verts": 255817,
+      "nonman_edges": 114,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.835,
+      "sharp_ratio": 0.0308,
+      "face_density": 346029.0
+    }
+  },
+  {
+    "id": "ffea2a365e70e459a7fe367da8953f9d1f45db73642d9b5671074de4f4388a8d",
+    "short_id": "ffea2a365e70",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffea2a365e70e459a7fe367da8953f9d1f45db73642d9b5671074de4f4388a8d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 534022,
+      "verts": 266872,
+      "nonman_edges": 117,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 10.549,
+      "sharp_ratio": 0.0301,
+      "face_density": 331070.3
+    }
+  },
+  {
+    "id": "fff377f236074586ab02ffd6c1303d65a92eb9e188ec3b5e2f54d2527b56b17d",
+    "short_id": "fff377f23607",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff377f236074586ab02ffd6c1303d65a92eb9e188ec3b5e2f54d2527b56b17d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2483946,
+      "verts": 1240464,
+      "nonman_edges": 807,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 78.818,
+      "sharp_ratio": 0.034,
+      "face_density": 454819.5
+    }
+  },
+  {
+    "id": "fff3f6640e644f91ba084184307dd81f",
+    "short_id": "fff3f6640e64",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff3f6640e644f91ba084184307dd81f.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1016000,
+      "verts": 507665,
+      "nonman_edges": 239,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 18.039,
+      "sharp_ratio": 0.0263,
+      "face_density": 430718.3
+    }
+  },
+  {
+    "id": "fff8fa7d2c167248a597c0a782357940",
+    "short_id": "fff8fa7d2c16",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff8fa7d2c167248a597c0a782357940.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 928492,
+      "verts": 463721,
+      "nonman_edges": 204,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 15.479,
+      "sharp_ratio": 0.0321,
+      "face_density": 370540.8
+    }
+  },
+  {
+    "id": "fff9c97530a4f88262d7525631bb5c148d6b99d5bd34db29f1de827e75825a9c",
+    "short_id": "fff9c97530a4",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff9c97530a4f88262d7525631bb5c148d6b99d5bd34db29f1de827e75825a9c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1698326,
+      "verts": 847816,
+      "nonman_edges": 227,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 21.953,
+      "sharp_ratio": 0.0309,
+      "face_density": 421758.4
+    }
+  },
+  {
+    "id": "fffd3266f61705433826fabec2476491918f98b4384b332a2bb5f15ceb25fa15",
+    "short_id": "fffd3266f617",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffd3266f61705433826fabec2476491918f98b4384b332a2bb5f15ceb25fa15.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 235960,
+      "verts": 117982,
+      "nonman_edges": 0,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.246,
+      "sharp_ratio": 0.0342,
+      "face_density": 172638.5
+    }
+  },
+  {
+    "id": "fffefc4c81bd2ade7698288f465e8a07",
+    "short_id": "fffefc4c81bd",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffefc4c81bd2ade7698288f465e8a07.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 616878,
+      "verts": 307840,
+      "nonman_edges": 47,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 51.185,
+      "sharp_ratio": 0.0274,
+      "face_density": 308062.7
+    }
+  },
+  {
+    "id": "ffff64c7f7ba435b85d2f06900a3d30b",
+    "short_id": "ffff64c7f7ba",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffff64c7f7ba435b85d2f06900a3d30b.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1290294,
+      "verts": 643514,
+      "nonman_edges": 5,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 72.091,
+      "sharp_ratio": 0.0273,
+      "face_density": 226680.0
+    }
+  },
+  {
+    "id": "gp7mLmkJta8LCWOdL7OR0QWopvG",
+    "short_id": "gp7mLmkJta8L",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/gp7mLmkJta8LCWOdL7OR0QWopvG.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1274152,
+      "verts": 635286,
+      "nonman_edges": 236,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 18.801,
+      "sharp_ratio": 0.0349,
+      "face_density": 439127.6
+    }
+  },
+  {
+    "id": "rHNQmkQckp7PgikZ8B83XkHuHcO",
+    "short_id": "rHNQmkQckp7P",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/rHNQmkQckp7PgikZ8B83XkHuHcO.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 183612,
+      "verts": 91561,
+      "nonman_edges": 18,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 34.36,
+      "sharp_ratio": 0.0534,
+      "face_density": 638303.4
+    }
+  },
+  {
+    "id": "vEUujaMJQTrCRipUjzsQHNYTHCo",
+    "short_id": "vEUujaMJQTrC",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/vEUujaMJQTrCRipUjzsQHNYTHCo.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1861864,
+      "verts": 930515,
+      "nonman_edges": 285,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 77.559,
+      "sharp_ratio": 0.0264,
+      "face_density": 309102.0
+    }
+  },
+  {
+    "id": "yC4xcavDg89GZgqjJtUs5KYbrgz",
+    "short_id": "yC4xcavDg89G",
+    "bucket": "02_hard_surface",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/yC4xcavDg89GZgqjJtUs5KYbrgz.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1009270,
+      "verts": 503758,
+      "nonman_edges": 232,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 12.759,
+      "sharp_ratio": 0.0325,
+      "face_density": 412606.8
+    }
+  },
+  {
+    "id": "ff41904a88e6d268340119998fa90b07a7042ee7e1fb3d3c8b38b8a99d00b970",
+    "short_id": "ff41904a88e6",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff41904a88e6d268340119998fa90b07a7042ee7e1fb3d3c8b38b8a99d00b970.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 486272,
+      "verts": 243007,
+      "nonman_edges": 61,
+      "boundary_edges": 0,
+      "components": 6,
+      "thinness": 20.366,
+      "sharp_ratio": 0.0027,
+      "face_density": 265311.0
+    }
+  },
+  {
+    "id": "ff6561c53b5c49c4b93e3e2dfabeda94",
+    "short_id": "ff6561c53b5c",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff6561c53b5c49c4b93e3e2dfabeda94.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 951248,
+      "verts": 474970,
+      "nonman_edges": 346,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 15.32,
+      "sharp_ratio": 0.0242,
+      "face_density": 334611.7
+    }
+  },
+  {
+    "id": "ff9d17de59596694491bc35c19c620a37005401967053ae65cf215d5a0f0087e",
+    "short_id": "ff9d17de5959",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9d17de59596694491bc35c19c620a37005401967053ae65cf215d5a0f0087e.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1322678,
+      "verts": 660789,
+      "nonman_edges": 418,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 19.438,
+      "sharp_ratio": 0.0124,
+      "face_density": 320908.0
+    }
+  },
+  {
+    "id": "ff9fe04f10d702bc9a92726b7180d9a5c5c59eda0f53821406fc8e9b798d5000",
+    "short_id": "ff9fe04f10d7",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9fe04f10d702bc9a92726b7180d9a5c5c59eda0f53821406fc8e9b798d5000.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 436884,
+      "verts": 218059,
+      "nonman_edges": 274,
+      "boundary_edges": 0,
+      "components": 22,
+      "thinness": 26.744,
+      "sharp_ratio": 0.0113,
+      "face_density": 772899.5
+    }
+  },
+  {
+    "id": "ffa2638f053cce93ecfc75d685d5dc0f5a3288809fcff3d398b9bc54b3066e80",
+    "short_id": "ffa2638f053c",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa2638f053cce93ecfc75d685d5dc0f5a3288809fcff3d398b9bc54b3066e80.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1368502,
+      "verts": 683345,
+      "nonman_edges": 726,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 43.973,
+      "sharp_ratio": 0.0108,
+      "face_density": 755227.7
+    }
+  },
+  {
+    "id": "ffa56b73db14448a8307a20f2341f681",
+    "short_id": "ffa56b73db14",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa56b73db14448a8307a20f2341f681.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1667732,
+      "verts": 833332,
+      "nonman_edges": 415,
+      "boundary_edges": 0,
+      "components": 4,
+      "thinness": 56.723,
+      "sharp_ratio": 0.0124,
+      "face_density": 283295.2
+    }
+  },
+  {
+    "id": "ffa58b6127f8085bc47857877d3f404c",
+    "short_id": "ffa58b6127f8",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa58b6127f8085bc47857877d3f404c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 969928,
+      "verts": 483615,
+      "nonman_edges": 1334,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 8.327,
+      "sharp_ratio": 0.0094,
+      "face_density": 438324.5
+    }
+  },
+  {
+    "id": "ffa8200fb4131e8d6facea7a0d875264cf494cfa74f8405cc62c1f32313bf884",
+    "short_id": "ffa8200fb413",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa8200fb4131e8d6facea7a0d875264cf494cfa74f8405cc62c1f32313bf884.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 709270,
+      "verts": 354117,
+      "nonman_edges": 497,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 11.668,
+      "sharp_ratio": 0.0133,
+      "face_density": 439683.6
+    }
+  },
+  {
+    "id": "ffaba48a79a8283b7c7cdb51a7638270540c7cb205a562a33e343a4afe56d25a",
+    "short_id": "ffaba48a79a8",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffaba48a79a8283b7c7cdb51a7638270540c7cb205a562a33e343a4afe56d25a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 405134,
+      "verts": 202131,
+      "nonman_edges": 340,
+      "boundary_edges": 0,
+      "components": 4,
+      "thinness": 12.181,
+      "sharp_ratio": 0.0047,
+      "face_density": 447048.2
+    }
+  },
+  {
+    "id": "ffad000cf198664c99d664b406e091f3c33861a344ee9cb9c796dd4fb48faf7d",
+    "short_id": "ffad000cf198",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffad000cf198664c99d664b406e091f3c33861a344ee9cb9c796dd4fb48faf7d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1049606,
+      "verts": 520947,
+      "nonman_edges": 3790,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 4.862,
+      "sharp_ratio": 0.0212,
+      "face_density": 335114.5
+    }
+  },
+  {
+    "id": "ffb0cd217f8e4a5689b12b76f5896300",
+    "short_id": "ffb0cd217f8e",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb0cd217f8e4a5689b12b76f5896300.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 455914,
+      "verts": 227970,
+      "nonman_edges": 1,
+      "boundary_edges": 0,
+      "components": 7,
+      "thinness": 13.078,
+      "sharp_ratio": 0.0128,
+      "face_density": 538703.6
+    }
+  },
+  {
+    "id": "ffb5054c8aba4ac9a071c0e54ea789e9",
+    "short_id": "ffb5054c8aba",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb5054c8aba4ac9a071c0e54ea789e9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 776214,
+      "verts": 387310,
+      "nonman_edges": 361,
+      "boundary_edges": 0,
+      "components": 44,
+      "thinness": 28.523,
+      "sharp_ratio": 0.0573,
+      "face_density": 760772.0
+    }
+  },
+  {
+    "id": "ffc53f3c2b90479db883b4dbb0395d84",
+    "short_id": "ffc53f3c2b90",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc53f3c2b90479db883b4dbb0395d84.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1439110,
+      "verts": 718589,
+      "nonman_edges": 786,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 36.545,
+      "sharp_ratio": 0.0238,
+      "face_density": 485237.3
+    }
+  },
+  {
+    "id": "ffca09fb1ac8488ebf95600e5704c535",
+    "short_id": "ffca09fb1ac8",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffca09fb1ac8488ebf95600e5704c535.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 735802,
+      "verts": 367499,
+      "nonman_edges": 336,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 11.464,
+      "sharp_ratio": 0.0123,
+      "face_density": 383842.8
+    }
+  },
+  {
+    "id": "ffcd0f77f9960538785949e41b753fff",
+    "short_id": "ffcd0f77f996",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcd0f77f9960538785949e41b753fff.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 796844,
+      "verts": 398095,
+      "nonman_edges": 201,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 62.774,
+      "sharp_ratio": 0.0154,
+      "face_density": 339741.9
+    }
+  },
+  {
+    "id": "ffcfbc6d0a3c479a97b928c47f4b861a",
+    "short_id": "ffcfbc6d0a3c",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcfbc6d0a3c479a97b928c47f4b861a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 623604,
+      "verts": 311401,
+      "nonman_edges": 413,
+      "boundary_edges": 0,
+      "components": 12,
+      "thinness": 12.449,
+      "sharp_ratio": 0.0085,
+      "face_density": 589021.5
+    }
+  },
+  {
+    "id": "ffd141dd528b65323a7ee177b076f5d8a1b9c829dc76472444c13cffe04aabb2",
+    "short_id": "ffd141dd528b",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd141dd528b65323a7ee177b076f5d8a1b9c829dc76472444c13cffe04aabb2.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 542442,
+      "verts": 270790,
+      "nonman_edges": 435,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 9.653,
+      "sharp_ratio": 0.0084,
+      "face_density": 368473.1
+    }
+  },
+  {
+    "id": "ffd20cb33f06d708ac351f599b3952d6_1",
+    "short_id": "ffd20cb33f06",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd20cb33f06d708ac351f599b3952d6_1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1668910,
+      "verts": 833889,
+      "nonman_edges": 388,
+      "boundary_edges": 0,
+      "components": 6,
+      "thinness": 62.407,
+      "sharp_ratio": 0.0248,
+      "face_density": 387678.8
+    }
+  },
+  {
+    "id": "ffd5655963d22c0221280d4d733135f855da274220a750ab96f78ef9211aaa16",
+    "short_id": "ffd5655963d2",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd5655963d22c0221280d4d733135f855da274220a750ab96f78ef9211aaa16.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 219682,
+      "verts": 109817,
+      "nonman_edges": 16,
+      "boundary_edges": 0,
+      "components": 6,
+      "thinness": 15.417,
+      "sharp_ratio": 0.0008,
+      "face_density": 566315.0
+    }
+  },
+  {
+    "id": "ffd5e10812564f47abb94901be99d1be",
+    "short_id": "ffd5e1081256",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd5e10812564f47abb94901be99d1be.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1157232,
+      "verts": 578465,
+      "nonman_edges": 149,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 51.197,
+      "sharp_ratio": 0.004,
+      "face_density": 591145.3
+    }
+  },
+  {
+    "id": "ffe12861e33241c8acfd412ab50868e3",
+    "short_id": "ffe12861e332",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe12861e33241c8acfd412ab50868e3.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 468044,
+      "verts": 233985,
+      "nonman_edges": 43,
+      "boundary_edges": 0,
+      "components": 8,
+      "thinness": 17.404,
+      "sharp_ratio": 0.0051,
+      "face_density": 314288.7
+    }
+  },
+  {
+    "id": "ffe5c01abee361802a77b592cbc1c889",
+    "short_id": "ffe5c01abee3",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe5c01abee361802a77b592cbc1c889.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1019592,
+      "verts": 508982,
+      "nonman_edges": 707,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 19.678,
+      "sharp_ratio": 0.0174,
+      "face_density": 684270.8
+    }
+  },
+  {
+    "id": "ffea9eecfd3f9b901a7109a43b6f9a38",
+    "short_id": "ffea9eecfd3f",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffea9eecfd3f9b901a7109a43b6f9a38.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 900162,
+      "verts": 449613,
+      "nonman_edges": 447,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 7.57,
+      "sharp_ratio": 0.0124,
+      "face_density": 441621.3
+    }
+  },
+  {
+    "id": "fff109cbb0944dce9976790b83a8ddfd",
+    "short_id": "fff109cbb094",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff109cbb0944dce9976790b83a8ddfd.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1468124,
+      "verts": 733795,
+      "nonman_edges": 253,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 68.265,
+      "sharp_ratio": 0.0256,
+      "face_density": 247282.5
+    }
+  },
+  {
+    "id": "fff2d80091bd4770beacd30bea4c843d",
+    "short_id": "fff2d80091bd",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff2d80091bd4770beacd30bea4c843d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2302604,
+      "verts": 1150662,
+      "nonman_edges": 593,
+      "boundary_edges": 0,
+      "components": 21,
+      "thinness": 13.892,
+      "sharp_ratio": 0.007,
+      "face_density": 745072.6
+    }
+  },
+  {
+    "id": "fff412c9c8b44a0a9cde26d38b16a197",
+    "short_id": "fff412c9c8b4",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff412c9c8b44a0a9cde26d38b16a197.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 924698,
+      "verts": 461688,
+      "nonman_edges": 639,
+      "boundary_edges": 0,
+      "components": 5,
+      "thinness": 7.554,
+      "sharp_ratio": 0.009,
+      "face_density": 359885.1
+    }
+  },
+  {
+    "id": "fffd34a57091492d9013fd3a9cbf46c1",
+    "short_id": "fffd34a57091",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffd34a57091492d9013fd3a9cbf46c1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 498010,
+      "verts": 248887,
+      "nonman_edges": 61,
+      "boundary_edges": 0,
+      "components": 4,
+      "thinness": 15.073,
+      "sharp_ratio": 0.0039,
+      "face_density": 350534.3
+    }
+  },
+  {
+    "id": "uxszTZETjcYGoKcS1RZlsAa92ZT",
+    "short_id": "uxszTZETjcYG",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/uxszTZETjcYGoKcS1RZlsAa92ZT.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1087832,
+      "verts": 539919,
+      "nonman_edges": 3893,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 4.857,
+      "sharp_ratio": 0.0208,
+      "face_density": 346774.2
+    }
+  },
+  {
+    "id": "xD4Bo24cKJXueq028XZ6KAaiiJv",
+    "short_id": "xD4Bo24cKJXu",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/xD4Bo24cKJXueq028XZ6KAaiiJv.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 146794,
+      "verts": 73327,
+      "nonman_edges": 80,
+      "boundary_edges": 0,
+      "components": 8,
+      "thinness": 14.567,
+      "sharp_ratio": 0.0064,
+      "face_density": 720997.5
+    }
+  },
+  {
+    "id": "yBhwNE6fM3Kt0VycLBXdMWWBfVh",
+    "short_id": "yBhwNE6fM3Kt",
+    "bucket": "03_multi_part",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/yBhwNE6fM3Kt0VycLBXdMWWBfVh.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 557708,
+      "verts": 278095,
+      "nonman_edges": 154,
+      "boundary_edges": 0,
+      "components": 6,
+      "thinness": 34.719,
+      "sharp_ratio": 0.0381,
+      "face_density": 476130.4
+    }
+  },
+  {
+    "id": "ff4dcc1e99b17935e2b7c4cafa4857784845369de77f678bc26f38a8e40ed8dc",
+    "short_id": "ff4dcc1e99b1",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff4dcc1e99b17935e2b7c4cafa4857784845369de77f678bc26f38a8e40ed8dc.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 390574,
+      "verts": 194921,
+      "nonman_edges": 360,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.019,
+      "sharp_ratio": 0.0057,
+      "face_density": 744582.8
+    }
+  },
+  {
+    "id": "ff9d7598d4e9f7cd2bd8ed48d945391f8693661d23ee134f3130aab53f3fa837",
+    "short_id": "ff9d7598d4e9",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9d7598d4e9f7cd2bd8ed48d945391f8693661d23ee134f3130aab53f3fa837.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 474734,
+      "verts": 237102,
+      "nonman_edges": 257,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 10.566,
+      "sharp_ratio": 0.0079,
+      "face_density": 721290.2
+    }
+  },
+  {
+    "id": "ff9fd25bde73def7e0bfb41be80b6d66faca1997c8c30fe670b0db434860ad18",
+    "short_id": "ff9fd25bde73",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9fd25bde73def7e0bfb41be80b6d66faca1997c8c30fe670b0db434860ad18.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 114768,
+      "verts": 57326,
+      "nonman_edges": 50,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 14.534,
+      "sharp_ratio": 0.0159,
+      "face_density": 738746.4
+    }
+  },
+  {
+    "id": "ff9ff5f77bdf3febcd7d0e049476bbcb7ccaf8938790449700cb4bd3747c8b5c",
+    "short_id": "ff9ff5f77bdf",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9ff5f77bdf3febcd7d0e049476bbcb7ccaf8938790449700cb4bd3747c8b5c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 396890,
+      "verts": 198279,
+      "nonman_edges": 156,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 27.453,
+      "sharp_ratio": 0.0067,
+      "face_density": 725241.0
+    }
+  },
+  {
+    "id": "ffa1ef225c8ffaae0a3fd746eeeae09a73b2c508e73f44d1a80d39f0c742815e",
+    "short_id": "ffa1ef225c8f",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa1ef225c8ffaae0a3fd746eeeae09a73b2c508e73f44d1a80d39f0c742815e.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 478902,
+      "verts": 239247,
+      "nonman_edges": 195,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 13.268,
+      "sharp_ratio": 0.0113,
+      "face_density": 690345.3
+    }
+  },
+  {
+    "id": "ffa3c0e64a4f011b7d0cc185e2d705b523f55762fa00348af2baad8b99304754",
+    "short_id": "ffa3c0e64a4f",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa3c0e64a4f011b7d0cc185e2d705b523f55762fa00348af2baad8b99304754.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 269706,
+      "verts": 134767,
+      "nonman_edges": 85,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 12.449,
+      "sharp_ratio": 0.0046,
+      "face_density": 694926.9
+    }
+  },
+  {
+    "id": "ffa3dc1fc5edc3d914cfd71fbe43e921038ebea4f225bb7538706d16361d034b",
+    "short_id": "ffa3dc1fc5ed",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa3dc1fc5edc3d914cfd71fbe43e921038ebea4f225bb7538706d16361d034b.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 476110,
+      "verts": 237729,
+      "nonman_edges": 320,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.473,
+      "sharp_ratio": 0.0031,
+      "face_density": 683158.0
+    }
+  },
+  {
+    "id": "ffa6d1ae7ed2a79b38a45966c2137499b1e3834cb91233aeb66584e93a9245b0",
+    "short_id": "ffa6d1ae7ed2",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa6d1ae7ed2a79b38a45966c2137499b1e3834cb91233aeb66584e93a9245b0.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 195916,
+      "verts": 97876,
+      "nonman_edges": 76,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 13.166,
+      "sharp_ratio": 0.0112,
+      "face_density": 686736.6
+    }
+  },
+  {
+    "id": "ffa73db8e77ba9a66b88d20ff9899da6",
+    "short_id": "ffa73db8e77b",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa73db8e77ba9a66b88d20ff9899da6.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 402960,
+      "verts": 201195,
+      "nonman_edges": 279,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.564,
+      "sharp_ratio": 0.0043,
+      "face_density": 728582.9
+    }
+  },
+  {
+    "id": "ffaa371e3c8f4d918af69be84c39651a",
+    "short_id": "ffaa371e3c8f",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffaa371e3c8f4d918af69be84c39651a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 33224,
+      "verts": 16612,
+      "nonman_edges": 2,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 15.552,
+      "sharp_ratio": 0.0051,
+      "face_density": 679165.3
+    }
+  },
+  {
+    "id": "ffac54be88afad9788a7ec222f123ce02171b35f44690b4e8c19ef45bb877c17",
+    "short_id": "ffac54be88af",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffac54be88afad9788a7ec222f123ce02171b35f44690b4e8c19ef45bb877c17.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 372400,
+      "verts": 186018,
+      "nonman_edges": 176,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 19.158,
+      "sharp_ratio": 0.0138,
+      "face_density": 757207.0
+    }
+  },
+  {
+    "id": "ffac6e27097068f20238b306c025997e8880432d5c217e7d3846faff58627c88",
+    "short_id": "ffac6e270970",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffac6e27097068f20238b306c025997e8880432d5c217e7d3846faff58627c88.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 459846,
+      "verts": 229630,
+      "nonman_edges": 265,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.994,
+      "sharp_ratio": 0.0093,
+      "face_density": 705507.7
+    }
+  },
+  {
+    "id": "ffb0fbddd04c4dd20a18f37367aa93992e22fdc47d7054b80256f7e5b934aa40",
+    "short_id": "ffb0fbddd04c",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffb0fbddd04c4dd20a18f37367aa93992e22fdc47d7054b80256f7e5b934aa40.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 419502,
+      "verts": 209443,
+      "nonman_edges": 300,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.844,
+      "sharp_ratio": 0.0058,
+      "face_density": 743021.5
+    }
+  },
+  {
+    "id": "ffba83815e479f3cc329eae391d8aeaa",
+    "short_id": "ffba83815e47",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffba83815e479f3cc329eae391d8aeaa.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 365740,
+      "verts": 182654,
+      "nonman_edges": 212,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.184,
+      "sharp_ratio": 0.0071,
+      "face_density": 701501.0
+    }
+  },
+  {
+    "id": "ffc1b8ba898db3affe7778a3d61c8e8fc9630f9d96d3eebdad6e13a82aec0475",
+    "short_id": "ffc1b8ba898d",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc1b8ba898db3affe7778a3d61c8e8fc9630f9d96d3eebdad6e13a82aec0475.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 419336,
+      "verts": 209473,
+      "nonman_edges": 195,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 10.411,
+      "sharp_ratio": 0.0042,
+      "face_density": 698767.7
+    }
+  },
+  {
+    "id": "ffc490939ffd3c4369e2465ef620ce94fc909f927a4e38302e9dba4af132ed05",
+    "short_id": "ffc490939ffd",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc490939ffd3c4369e2465ef620ce94fc909f927a4e38302e9dba4af132ed05.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 639156,
+      "verts": 319132,
+      "nonman_edges": 442,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 10.51,
+      "sharp_ratio": 0.0075,
+      "face_density": 722750.7
+    }
+  },
+  {
+    "id": "ffd4329534e763ea6aff6a74937d758a7162b85b7d2742448c970b8c781edc2d",
+    "short_id": "ffd4329534e7",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd4329534e763ea6aff6a74937d758a7162b85b7d2742448c970b8c781edc2d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 489790,
+      "verts": 244581,
+      "nonman_edges": 282,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.076,
+      "sharp_ratio": 0.0106,
+      "face_density": 679390.6
+    }
+  },
+  {
+    "id": "ffd6baa40c913851b44a400eb6b439188f2a18577b503d4448d051bef2d8f2d3",
+    "short_id": "ffd6baa40c91",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd6baa40c913851b44a400eb6b439188f2a18577b503d4448d051bef2d8f2d3.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 482512,
+      "verts": 241039,
+      "nonman_edges": 210,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 20.935,
+      "sharp_ratio": 0.0058,
+      "face_density": 711697.4
+    }
+  },
+  {
+    "id": "ffd7b5c33fcf423087d7cbfea6da2923",
+    "short_id": "ffd7b5c33fcf",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd7b5c33fcf423087d7cbfea6da2923.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 247216,
+      "verts": 123423,
+      "nonman_edges": 183,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 9.744,
+      "sharp_ratio": 0.0046,
+      "face_density": 741888.4
+    }
+  },
+  {
+    "id": "ffd8aa92dc3eaaafd0de95fb255b371a",
+    "short_id": "ffd8aa92dc3e",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffd8aa92dc3eaaafd0de95fb255b371a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 281936,
+      "verts": 140831,
+      "nonman_edges": 128,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 13.365,
+      "sharp_ratio": 0.0103,
+      "face_density": 747101.7
+    }
+  },
+  {
+    "id": "ffdc6188bc2c2439b24deeb3ada57a5eb741b9d583d5d9c80b9633706a769ad8",
+    "short_id": "ffdc6188bc2c",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffdc6188bc2c2439b24deeb3ada57a5eb741b9d583d5d9c80b9633706a769ad8.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 315274,
+      "verts": 157548,
+      "nonman_edges": 88,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 19.744,
+      "sharp_ratio": 0.009,
+      "face_density": 701617.1
+    }
+  },
+  {
+    "id": "ffe64d8c5c335ad131113b80a1253d41a3badeb187659a023b516ebd38669844",
+    "short_id": "ffe64d8c5c33",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe64d8c5c335ad131113b80a1253d41a3badeb187659a023b516ebd38669844.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 317912,
+      "verts": 158798,
+      "nonman_edges": 159,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 10.545,
+      "sharp_ratio": 0.0053,
+      "face_density": 725315.1
+    }
+  },
+  {
+    "id": "ffea43789496a9159c46dba1316dbd8b",
+    "short_id": "ffea43789496",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffea43789496a9159c46dba1316dbd8b.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 882856,
+      "verts": 440870,
+      "nonman_edges": 501,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 21.771,
+      "sharp_ratio": 0.0109,
+      "face_density": 761512.6
+    }
+  },
+  {
+    "id": "ffeb070621477126ce7b3fde22c4fde04dd98a03bed712feb76d7105227676c0",
+    "short_id": "ffeb07062147",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffeb070621477126ce7b3fde22c4fde04dd98a03bed712feb76d7105227676c0.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 585568,
+      "verts": 292315,
+      "nonman_edges": 462,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.646,
+      "sharp_ratio": 0.0094,
+      "face_density": 706103.4
+    }
+  },
+  {
+    "id": "fff26ab72bc45a896a79d4fc28f7044152b3cda709bdbd7068679235bcf2c532",
+    "short_id": "fff26ab72bc4",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff26ab72bc45a896a79d4fc28f7044152b3cda709bdbd7068679235bcf2c532.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 328480,
+      "verts": 164031,
+      "nonman_edges": 215,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 11.249,
+      "sharp_ratio": 0.0094,
+      "face_density": 723655.1
+    }
+  },
+  {
+    "id": "fff828d1eb6a63495e2903bdbeb01b9a",
+    "short_id": "fff828d1eb6a",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff828d1eb6a63495e2903bdbeb01b9a.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 709822,
+      "verts": 354166,
+      "nonman_edges": 522,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 13.161,
+      "sharp_ratio": 0.0254,
+      "face_density": 723574.2
+    }
+  },
+  {
+    "id": "fffaf2ac738125f19fce9a5a5911fcb0d0b4a622b0751d84cf1507544b60bf65",
+    "short_id": "fffaf2ac7381",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffaf2ac738125f19fce9a5a5911fcb0d0b4a622b0751d84cf1507544b60bf65.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 296894,
+      "verts": 148290,
+      "nonman_edges": 157,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.728,
+      "sharp_ratio": 0.0033,
+      "face_density": 719723.7
+    }
+  },
+  {
+    "id": "fffaf89348c5562364bd04d88f70dd288693729a8bc61c2a835602a5e8ff61f1",
+    "short_id": "fffaf89348c5",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffaf89348c5562364bd04d88f70dd288693729a8bc61c2a835602a5e8ff61f1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 278158,
+      "verts": 138990,
+      "nonman_edges": 73,
+      "boundary_edges": 0,
+      "components": 3,
+      "thinness": 37.184,
+      "sharp_ratio": 0.0121,
+      "face_density": 687269.2
+    }
+  },
+  {
+    "id": "fffc1e93674a4d1ba3bcb99a647ced47",
+    "short_id": "fffc1e93674a",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffc1e93674a4d1ba3bcb99a647ced47.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 150642,
+      "verts": 75279,
+      "nonman_edges": 46,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 19.428,
+      "sharp_ratio": 0.0079,
+      "face_density": 707163.1
+    }
+  },
+  {
+    "id": "ffffb54df4592c531fac11bd40e5b21564d03bbe9f9641cdad7fc0db86f5c0e4",
+    "short_id": "ffffb54df459",
+    "bucket": "04_micro_detail",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffffb54df4592c531fac11bd40e5b21564d03bbe9f9641cdad7fc0db86f5c0e4.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 348456,
+      "verts": 174066,
+      "nonman_edges": 152,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.343,
+      "sharp_ratio": 0.0085,
+      "face_density": 683950.0
+    }
+  },
+  {
+    "id": "ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1",
+    "short_id": "ff3bce683a70",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1269514,
+      "verts": 632082,
+      "nonman_edges": 2627,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.147,
+      "sharp_ratio": 0.0148,
+      "face_density": 327170.3
+    }
+  },
+  {
+    "id": "ff43aead0ef04a11997b13ca437a5d4b",
+    "short_id": "ff43aead0ef0",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff43aead0ef04a11997b13ca437a5d4b.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 809224,
+      "verts": 402986,
+      "nonman_edges": 1603,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.336,
+      "sharp_ratio": 0.0135,
+      "face_density": 421742.9
+    }
+  },
+  {
+    "id": "ff9407712a314d3a996fc39b07d1c553",
+    "short_id": "ff9407712a31",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9407712a314d3a996fc39b07d1c553.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1501484,
+      "verts": 749739,
+      "nonman_edges": 981,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 78.688,
+      "sharp_ratio": 0.0064,
+      "face_density": 410937.4
+    }
+  },
+  {
+    "id": "ff9d7580b253ed184872a41acfa24717d28fdbe509304b9667b240a4a31cab3e",
+    "short_id": "ff9d7580b253",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ff9d7580b253ed184872a41acfa24717d28fdbe509304b9667b240a4a31cab3e.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1068932,
+      "verts": 532974,
+      "nonman_edges": 1287,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.746,
+      "sharp_ratio": 0.0095,
+      "face_density": 173620.6
+    }
+  },
+  {
+    "id": "ffa400315859408b8ae67a041d2f0ea4",
+    "short_id": "ffa400315859",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffa400315859408b8ae67a041d2f0ea4.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1017508,
+      "verts": 507228,
+      "nonman_edges": 1480,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.074,
+      "sharp_ratio": 0.011,
+      "face_density": 443177.3
+    }
+  },
+  {
+    "id": "ffa54eb9b2fed13efe0fc86db6a793333f8989f701381d8785cbad040c1324f2",
+    "short_id": "ffa54eb9b2fe",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa54eb9b2fed13efe0fc86db6a793333f8989f701381d8785cbad040c1324f2.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 941946,
+      "verts": 469567,
+      "nonman_edges": 1384,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.313,
+      "sharp_ratio": 0.012,
+      "face_density": 334852.2
+    }
+  },
+  {
+    "id": "ffa77f274725a8e30ab3f36700210b75a9db0454abb89a4800ef91bead199822",
+    "short_id": "ffa77f274725",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffa77f274725a8e30ab3f36700210b75a9db0454abb89a4800ef91bead199822.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 456244,
+      "verts": 227117,
+      "nonman_edges": 993,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.859,
+      "sharp_ratio": 0.0145,
+      "face_density": 371629.1
+    }
+  },
+  {
+    "id": "ffaa1776d896446d8a59399d4b04cd81",
+    "short_id": "ffaa1776d896",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffaa1776d896446d8a59399d4b04cd81.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1248320,
+      "verts": 622033,
+      "nonman_edges": 2077,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.132,
+      "sharp_ratio": 0.015,
+      "face_density": 395542.7
+    }
+  },
+  {
+    "id": "ffaceca90660376833fe44b2e4faf59e70729da47a3f9459d390bd33cba8d9ec",
+    "short_id": "ffaceca90660",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffaceca90660376833fe44b2e4faf59e70729da47a3f9459d390bd33cba8d9ec.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 755480,
+      "verts": 376663,
+      "nonman_edges": 1076,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 11.441,
+      "sharp_ratio": 0.0087,
+      "face_density": 251067.2
+    }
+  },
+  {
+    "id": "ffb03fbce8c272840c1efb28e063265c",
+    "short_id": "ffb03fbce8c2",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffb03fbce8c272840c1efb28e063265c.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1226926,
+      "verts": 610735,
+      "nonman_edges": 2701,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.06,
+      "sharp_ratio": 0.0107,
+      "face_density": 508314.5
+    }
+  },
+  {
+    "id": "ffb50bdc08e87ebb3c8cfda972ed64ddb5ae843a5730e9f15c6bfd52fa795ba4",
+    "short_id": "ffb50bdc08e8",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb50bdc08e87ebb3c8cfda972ed64ddb5ae843a5730e9f15c6bfd52fa795ba4.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1010942,
+      "verts": 504035,
+      "nonman_edges": 1433,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.879,
+      "sharp_ratio": 0.0098,
+      "face_density": 458073.7
+    }
+  },
+  {
+    "id": "ffb7adc2844c4b284b2833a9730976c6b4683dc16cdac1404ffe80d976456676",
+    "short_id": "ffb7adc2844c",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb7adc2844c4b284b2833a9730976c6b4683dc16cdac1404ffe80d976456676.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1050586,
+      "verts": 521619,
+      "nonman_edges": 3586,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 4.862,
+      "sharp_ratio": 0.0192,
+      "face_density": 385931.2
+    }
+  },
+  {
+    "id": "ffb80d736a9b418996b78da5a0eff9c9",
+    "short_id": "ffb80d736a9b",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffb80d736a9b418996b78da5a0eff9c9.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 739386,
+      "verts": 368674,
+      "nonman_edges": 1023,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.691,
+      "sharp_ratio": 0.0104,
+      "face_density": 473411.5
+    }
+  },
+  {
+    "id": "ffc131094c3518528302815e87b3a84ef0c94e9dd8bae67b1ba3f1e2a1feb8c1",
+    "short_id": "ffc131094c35",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffc131094c3518528302815e87b3a84ef0c94e9dd8bae67b1ba3f1e2a1feb8c1.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1125382,
+      "verts": 561047,
+      "nonman_edges": 1642,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 68.24,
+      "sharp_ratio": 0.009,
+      "face_density": 191329.3
+    }
+  },
+  {
+    "id": "ffc7680ff91aeac8f3bb2f1b6e48e1935e1e7fa07f13aa6a52ae6789f04ed374",
+    "short_id": "ffc7680ff91a",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffc7680ff91aeac8f3bb2f1b6e48e1935e1e7fa07f13aa6a52ae6789f04ed374.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 986308,
+      "verts": 491447,
+      "nonman_edges": 1680,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.991,
+      "sharp_ratio": 0.0116,
+      "face_density": 262563.6
+    }
+  },
+  {
+    "id": "ffcbc5557a414af6bc9ae77bf89f1697",
+    "short_id": "ffcbc5557a41",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffcbc5557a414af6bc9ae77bf89f1697.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1979212,
+      "verts": 988652,
+      "nonman_edges": 956,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.819,
+      "sharp_ratio": 0.0023,
+      "face_density": 616775.9
+    }
+  },
+  {
+    "id": "ffd336bb3d124c0782f8b5a8eec1b748",
+    "short_id": "ffd336bb3d12",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd336bb3d124c0782f8b5a8eec1b748.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 469628,
+      "verts": 233806,
+      "nonman_edges": 989,
+      "boundary_edges": 0,
+      "components": 2,
+      "thinness": 6.505,
+      "sharp_ratio": 0.0136,
+      "face_density": 376930.2
+    }
+  },
+  {
+    "id": "ffd35a554ddbdbaf72e7f305718622a6464cba1d44c22467b9f26f44c2b82fed",
+    "short_id": "ffd35a554ddb",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1263/ffd35a554ddbdbaf72e7f305718622a6464cba1d44c22467b9f26f44c2b82fed.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 997428,
+      "verts": 497550,
+      "nonman_edges": 1135,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.65,
+      "sharp_ratio": 0.01,
+      "face_density": 414865.1
+    }
+  },
+  {
+    "id": "ffdd2579c8d830f547d8b4233c645475",
+    "short_id": "ffdd2579c8d8",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffdd2579c8d830f547d8b4233c645475.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 795654,
+      "verts": 396377,
+      "nonman_edges": 1451,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 6.377,
+      "sharp_ratio": 0.0121,
+      "face_density": 448852.8
+    }
+  },
+  {
+    "id": "ffddee442ffda77517d272490ea05565",
+    "short_id": "ffddee442ffd",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffddee442ffda77517d272490ea05565.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 701412,
+      "verts": 349758,
+      "nonman_edges": 939,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.251,
+      "sharp_ratio": 0.0116,
+      "face_density": 401207.4
+    }
+  },
+  {
+    "id": "ffe1671bafeaa892acfbf813ea9b32f0",
+    "short_id": "ffe1671bafea",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe1671bafeaa892acfbf813ea9b32f0.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 892770,
+      "verts": 445256,
+      "nonman_edges": 1115,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.099,
+      "sharp_ratio": 0.008,
+      "face_density": 469713.0
+    }
+  },
+  {
+    "id": "ffe2b075a853067ebeba569c06f73737",
+    "short_id": "ffe2b075a853",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe2b075a853067ebeba569c06f73737.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 2144186,
+      "verts": 1070402,
+      "nonman_edges": 1705,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.4,
+      "sharp_ratio": 0.0039,
+      "face_density": 741160.7
+    }
+  },
+  {
+    "id": "ffe36b06b972c7e94adfb19430e2145cd3958e06df13fb43e97d2fe4b1ef9f52",
+    "short_id": "ffe36b06b972",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe36b06b972c7e94adfb19430e2145cd3958e06df13fb43e97d2fe4b1ef9f52.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 788408,
+      "verts": 393094,
+      "nonman_edges": 1089,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 83.906,
+      "sharp_ratio": 0.0137,
+      "face_density": 343195.9
+    }
+  },
+  {
+    "id": "ffe6a7622fe746c7807e3a3828800ccf",
+    "short_id": "ffe6a7622fe7",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe6a7622fe746c7807e3a3828800ccf.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1599074,
+      "verts": 798543,
+      "nonman_edges": 970,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 32.014,
+      "sharp_ratio": 0.0127,
+      "face_density": 286721.7
+    }
+  },
+  {
+    "id": "ffe8873c690d4f5dbecc5d34d602f16b",
+    "short_id": "ffe8873c690d",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/ffe8873c690d4f5dbecc5d34d602f16b.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 746522,
+      "verts": 372260,
+      "nonman_edges": 993,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.848,
+      "sharp_ratio": 0.0061,
+      "face_density": 596886.3
+    }
+  },
+  {
+    "id": "fff3aa74b935c0e5f1c5c922756641d1ddbd1e13d8f79e40855df629cd26ad25",
+    "short_id": "fff3aa74b935",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff3aa74b935c0e5f1c5c922756641d1ddbd1e13d8f79e40855df629cd26ad25.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1881224,
+      "verts": 939150,
+      "nonman_edges": 1433,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 7.218,
+      "sharp_ratio": 0.0118,
+      "face_density": 623797.1
+    }
+  },
+  {
+    "id": "fff96e9e0e15ba0925774e4a39ee02f8a13e925366867bd0720435803c34d177",
+    "short_id": "fff96e9e0e15",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff96e9e0e15ba0925774e4a39ee02f8a13e925366867bd0720435803c34d177.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1333298,
+      "verts": 665604,
+      "nonman_edges": 1023,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 44.037,
+      "sharp_ratio": 0.0056,
+      "face_density": 194719.0
+    }
+  },
+  {
+    "id": "fff9e0351b084b60bcb62620dbf79245610253dc5f430dad1af9ce4fd723c81d",
+    "short_id": "fff9e0351b08",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fff9e0351b084b60bcb62620dbf79245610253dc5f430dad1af9ce4fd723c81d.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 985476,
+      "verts": 490083,
+      "nonman_edges": 2592,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.837,
+      "sharp_ratio": 0.0141,
+      "face_density": 311475.9
+    }
+  },
+  {
+    "id": "fffa3340dd3d6e6f6b7bbfd958b7b55f1452bb69436ac3f5fd5031a5a76389fb",
+    "short_id": "fffa3340dd3d",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffa3340dd3d6e6f6b7bbfd958b7b55f1452bb69436ac3f5fd5031a5a76389fb.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 808972,
+      "verts": 401892,
+      "nonman_edges": 2562,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 5.029,
+      "sharp_ratio": 0.0172,
+      "face_density": 401772.1
+    }
+  },
+  {
+    "id": "fffaf74b7719aa7fbcf3556c51ac9d6abf7991d8e3ef4ce08a48ab901775a061",
+    "short_id": "fffaf74b7719",
+    "bucket": "05_topo_chaos",
+    "kind": "ply",
+    "path": "/tmp/hy3d_bench/extracted/chunk_1264/fffaf74b7719aa7fbcf3556c51ac9d6abf7991d8e3ef4ce08a48ab901775a061.ply",
+    "decimation_target": 100000,
+    "scan_meta": {
+      "faces": 1026786,
+      "verts": 512371,
+      "nonman_edges": 976,
+      "boundary_edges": 0,
+      "components": 1,
+      "thinness": 8.9,
+      "sharp_ratio": 0.0118,
+      "face_density": 465623.4
+    }
+  },
+  {
+    "id": "trellis2_parity_cuda_raw_mesh",
+    "short_id": "ovox_parity_cud",
+    "bucket": "06_trellis2_ovoxel",
+    "kind": "ovoxel_pt",
+    "path": "/tmp/parity_cuda/raw_mesh.pt",
+    "decimation_target": 300000,
+    "scan_meta": {}
+  },
+  {
+    "id": "trellis2_parity_xpu_raw_mesh",
+    "short_id": "ovox_parity_xpu",
+    "bucket": "06_trellis2_ovoxel",
+    "kind": "ovoxel_pt",
+    "path": "/tmp/parity_xpu/raw_mesh.pt",
+    "decimation_target": 300000,
+    "scan_meta": {}
+  }
+]
