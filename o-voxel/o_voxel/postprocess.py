@@ -214,7 +214,6 @@ def _to_glb_open3d(
             boundary_weight=10.0,
             lambda_edge_length=0.0,
             lambda_skinny=1e-6,
-            max_passes=256,
         )
         _clean_tensor_mesh(t_mesh)
         t_mesh = _fill_holes_tensor(t_mesh, 0.015)
@@ -228,7 +227,6 @@ def _to_glb_open3d(
             boundary_weight=10.0,
             lambda_edge_length=0.0,
             lambda_skinny=1e-6,
-            max_passes=256,
         )
         _clean_tensor_mesh(t_mesh)
     _mark("4b_qem_1x")

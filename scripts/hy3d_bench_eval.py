@@ -790,7 +790,6 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
             boundary_weight=10.0,
             lambda_edge_length=0.0,
             lambda_skinny=1e-6,
-            max_passes=256,
         )
         _clean_t(t_m3)
         t_m3 = _fill_t(t_m3, 0.015)
@@ -803,7 +802,6 @@ def run_open3d_stages(v_raw: np.ndarray, f_raw: np.ndarray, decimation_target: i
             boundary_weight=10.0,
             lambda_edge_length=0.0,
             lambda_skinny=1e-6,
-            max_passes=256,
         )
         _clean_t(t_m3)
 
